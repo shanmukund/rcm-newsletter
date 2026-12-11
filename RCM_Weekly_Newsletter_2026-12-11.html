@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCM Pulse Weekly | December 11, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+--color-bg: #FAFAFA;
+--color-surface: #FFFFFF;
+--color-text: #1A1A2E;
+--color-text-secondary: #4A4A68;
+--color-text-muted: #8888A0;
+--color-accent: #0F5FE0;
+--color-accent-light: #E8F0FE;
+--color-accent-dark: #0A4ABF;
+--color-border: #E8E8EE;
+--color-highlight: #FFF8E1;
+--color-highlight-border: #F5C518;
+--color-success: #0D9F6E;
+--color-success-light: #E6F9F1;
+--color-danger: #DC3545;
+--color-danger-light: #FDE8EA;
+--color-kpi-green: #0D9F6E;
+--color-kpi-amber: #D97706;
+--radius-sm: 6px;
+--radius-md: 10px;
+--radius-lg: 16px;
+--shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+--shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+--shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
+--max-width: 720px;
+}
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+background-color: #ECEEF6;
+background-image:
+radial-gradient(ellipse 160% 32% at 50% 0%, rgba(15,95,224,0.10) 0%, transparent 65%),
+url("data:image/svg+xml,%3Csvg width='28' height='28' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.3' fill='%230F5FE0' opacity='0.055'/%3E%3C/svg%3E");
+background-attachment: fixed;
+color: var(--color-text);
+line-height: 1.7;
+-webkit-font-smoothing: antialiased;
+padding: 48px 16px 72px;
+min-height: 100vh;
+}
+body::before {
+content: '';
+position: fixed;
+top: 0; left: 0; right: 0;
+height: 3px;
+background: linear-gradient(90deg, #0A4ABF 0%, #0F5FE0 55%, #60a5fa 100%);
+z-index: 999;
+}
+.newsletter-wrapper {
+max-width: var(--max-width);
+margin: 0 auto;
+padding: 0 32px;
+background: #ffffff;
+border-top: 3px solid var(--color-accent);
+border-radius: 0 0 8px 8px;
+box-shadow: 0 0 0 1px rgba(15,95,224,0.07), 0 8px 40px rgba(15,95,224,0.09), 0 2px 8px rgba(0,0,0,0.05);
+position: relative;
+z-index: 1;
+}
+#bubbles-bg {
+position: fixed; top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none; overflow: hidden; z-index: 0;
+}
+.bubble {
+position: absolute; bottom: -150px; border-radius: 50%; opacity: 0;
+animation: bubble-rise var(--dur, 14s) var(--delay, 0s) linear infinite;
+}
+@keyframes bubble-rise {
+0% { transform: translateY(0) translateX(0) scale(0.75); opacity: 0; }
+8% { opacity: var(--max-op, 0.16); }
+88% { opacity: var(--max-op, 0.16); }
+100% { transform: translateY(calc(-100vh - 200px)) translateX(var(--dx, 40px)) scale(1.15); opacity: 0; }
+}
+.header { padding: 48px 0 40px; text-align: center; border-bottom: 1px solid var(--color-border); }
+.header-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.header-logo { width: 40px; height: 40px; background: var(--color-accent); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; letter-spacing: -0.5px; }
+.header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--color-text); letter-spacing: -0.5px; }
+.header-subtitle { font-size: 0.9rem; color: var(--color-text-muted); font-weight: 400; margin-top: 4px; }
+.header-meta { display: inline-flex; align-items: center; gap: 16px; margin-top: 16px; font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+.header-meta span { display: flex; align-items: center; gap: 4px; }
+.meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--color-text-muted); }
+.toc { padding: 32px 0; border-bottom: 1px solid var(--color-border); }
+.toc-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-text-muted); font-weight: 600; margin-bottom: 16px; }
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.toc-list li a { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--color-text); font-size: 0.925rem; font-weight: 450; padding: 6px 0; transition: color 0.2s; }
+.toc-list li a:hover { color: var(--color-accent); }
+.toc-num { font-size: 0.75rem; font-weight: 600; color: var(--color-accent); min-width: 20px; }
+.section { padding: 48px 0; border-bottom: 1px solid var(--color-border); }
+.section:last-of-type { border-bottom: none; }
+.section-number { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-accent); font-weight: 600; margin-bottom: 8px; }
+.section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-weight: 700; line-height: 1.3; color: var(--color-text); margin-bottom: 20px; letter-spacing: -0.3px; }
+.section h3 { font-size: 1rem; font-weight: 600; color: var(--color-text); margin-top: 32px; margin-bottom: 12px; }
+.section p { font-size: 0.95rem; color: var(--color-text-secondary); margin-bottom: 16px; }
+.section p strong { color: var(--color-text); font-weight: 600; }
+.section ul, .section ol { padding-left: 20px; margin-bottom: 16px; }
+.section li { font-size: 0.95rem; color: var(--color-text-secondary); margin-bottom: 10px; line-height: 1.65; }
+.section li strong { color: var(--color-text); font-weight: 600; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 20px; text-align: center; }
+.stat-card .stat-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; font-weight: 700; color: var(--color-accent); line-height: 1.1; }
+.stat-card .stat-value.danger { color: var(--color-danger); }
+.stat-card .stat-value.success { color: var(--color-success); }
+.stat-card .stat-label { font-size: 0.78rem; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4; }
+.callout { border-left: 3px solid var(--color-accent); background: var(--color-accent-light); padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 24px 0; }
+.callout p { font-size: 0.9rem; color: var(--color-text); margin: 0; font-weight: 500; line-height: 1.6; }
+.callout.warning { border-left-color: var(--color-highlight-border); background: var(--color-highlight); }
+.callout.action { border-left-color: var(--color-success); background: var(--color-success-light); }
+.callout-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 4px; display: block; }
+.callout .callout-label { color: var(--color-accent); }
+.callout.warning .callout-label { color: var(--color-kpi-amber); }
+.callout.action .callout-label { color: var(--color-success); }
+.table-wrap { overflow-x: auto; margin: 24px 0; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+thead { background: var(--color-bg); }
+th { padding: 12px 16px; text-align: left; font-weight: 600; color: var(--color-text); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 2px solid var(--color-border); }
+td { padding: 12px 16px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary); line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+td strong { color: var(--color-text); font-weight: 600; }
+.kpi-target { color: var(--color-kpi-green); font-weight: 600; }
+.kpi-warning { color: var(--color-kpi-amber); font-weight: 600; }
+.tech-stack { margin: 24px 0; display: flex; flex-direction: column; gap: 8px; }
+.stack-layer { display: flex; align-items: center; gap: 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 14px 16px; }
+.stack-label { min-width: 130px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 4px; text-align: center; }
+.stack-label.gen-ai { background: var(--color-text); color: #fff; }
+.stack-label.ai-ml { background: var(--color-accent); color: #fff; }
+.stack-label.rpa { background: var(--color-accent-light); color: var(--color-accent-dark); }
+.stack-desc { font-size: 0.88rem; color: var(--color-text-secondary); }
+.vendor-group { margin: 20px 0; }
+.vendor-group-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); font-weight: 600; margin-bottom: 8px; }
+.vendor-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.vendor-tag { display: inline-block; padding: 5px 14px; border-radius: 20px; background: var(--color-accent-light); color: var(--color-accent-dark); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.01em; }
+.checklist { list-style: none; padding: 0; margin: 24px 0; }
+.checklist li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--color-border); font-size: 0.925rem; color: var(--color-text-secondary); line-height: 1.55; }
+.checklist li:last-child { border-bottom: none; }
+.check-box { flex-shrink: 0; width: 20px; height: 20px; border: 2px solid var(--color-accent); border-radius: 4px; margin-top: 2px; }
+.checklist li strong { color: var(--color-text); }
+.big-stat { text-align: center; padding: 48px 24px; background: linear-gradient(135deg, #0A4ABF 0%, #0F5FE0 100%); border-radius: var(--radius-lg); margin: 32px 0; color: #fff; }
+.big-stat .stat-number { font-family: 'Playfair Display', Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; margin-bottom: 12px; }
+.big-stat .stat-desc { font-size: 0.95rem; opacity: 0.9; max-width: 520px; margin: 0 auto; line-height: 1.6; }
+.sources { margin-top: 16px; padding-top: 16px; }
+.sources-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); font-weight: 600; margin-bottom: 6px; }
+.sources a { font-size: 0.8rem; color: var(--color-accent); text-decoration: none; transition: color 0.2s; }
+.sources a:hover { color: var(--color-accent-dark); text-decoration: underline; }
+.sources .sep { color: var(--color-text-muted); margin: 0 6px; font-size: 0.75rem; }
+.footer { padding: 40px 0 48px; text-align: center; color: var(--color-text-muted); font-size: 0.82rem; line-height: 1.7; }
+.footer-divider { width: 48px; height: 2px; background: var(--color-border); margin: 0 auto 24px; }
+.footer p { margin-bottom: 8px; }
+@media (max-width: 600px) {
+.newsletter-wrapper { padding: 0 20px; }
+.header { padding: 32px 0 28px; }
+.header h1 { font-size: 1.6rem; }
+.section { padding: 36px 0; }
+.section h2 { font-size: 1.3rem; }
+.stat-row { grid-template-columns: 1fr 1fr; }
+.stat-card .stat-value { font-size: 1.5rem; }
+.big-stat .stat-number { font-size: 2.2rem; }
+.big-stat { padding: 36px 20px; }
+.header-meta { flex-direction: column; gap: 4px; }
+.meta-dot { display: none; }
+.stack-label { min-width: 100px; font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+<canvas id="bubbles-bg" aria-hidden="true"></canvas>
+<div class="newsletter-wrapper">
+
+<header class="header">
+<div class="header-brand">
+<div class="header-logo">RP</div>
+<h1>RCM Pulse Weekly</h1>
+</div>
+<div class="header-subtitle">Revenue Cycle Management Intelligence for Medical Practices</div>
+<div class="header-meta">
+<span>December 11, 2026</span>
+<div class="meta-dot"></div>
+<span>Volume 12, Issue 2</span>
+</div>
+</header>
+
+<nav class="toc">
+<div class="toc-label">In This Issue</div>
+<ol class="toc-list">
+<li><a href="#regulatory"><span class="toc-num">01</span> Congress Reaches December 11 Funding Deal: Medicare Physician Pay Extended Through March as Shutdown Threat Subsides &mdash; What the Three-Month Fix Means for Your 2027 Budget</a></li>
+<li><a href="#prior-auth"><span class="toc-num">02</span> 1 Million Medicare Advantage Members Lose Plans December 31 &mdash; Humana and UnitedHealthcare Exits Reshape Your 2027 Payer Mix and PA Requirements</a></li>
+<li><a href="#ai-automation"><span class="toc-num">03</span> RCM Market Forecast to Reach $505.8B by 2035 &mdash; Trinity Health AI Results Prove the Autonomous Revenue Cycle Is No Longer a Pilot</a></li>
+<li><a href="#coding"><span class="toc-num">04</span> CPT 2027: 453 Changes Take Effect January 1 &mdash; The Maternity Code Global Deletion, Cardiac Contractility Modulation Codes, and PLA Updates Not in Your Printed Book</a></li>
+<li><a href="#revenue-velocity"><span class="toc-num">05</span> MIPS 2026 Performance Year Ends December 31 &mdash; The 9% Medicare Penalty Window Is Now Open for 300,000+ Eligible Clinicians</a></li>
+<li><a href="#tech-spotlight"><span class="toc-num">06</span> Technology Spotlight: Healthcare CFOs Rethink Offshore RCM as AI Matures &mdash; Oracle Health&rsquo;s 5-Tool AI Launch and the Great Onshoring Shift</a></li>
+<li><a href="#compliance"><span class="toc-num">07</span> Compliance Corner: Three December 31 Clocks, Two January 19 Comment Deadlines &mdash; The Most Compressed End-of-Year Compliance Period in Recent Memory</a></li>
+<li><a href="#independent-practice"><span class="toc-num">08</span> Independent Practice Watch: 54% of Independent Practices Report Rising Financial Pressure in 2026 &mdash; Veradigm Survey and 2027 Survival Benchmarks</a></li>
+<li><a href="#specialty"><span class="toc-num">09</span> Specialty RCM Spotlight: Primary Care, Cardiology, Orthopedics, Oncology, Radiology, and Mental Health &mdash; What Changes January 1</a></li>
+<li><a href="#action-items"><span class="toc-num">10</span> This Week&rsquo;s Action Items &mdash; 10-Step December 11&ndash;17 Checklist</a></li>
+</ol>
+</nav>
+
+<!-- Section 01: Regulatory -->
+<section class="section" id="regulatory">
+<div class="section-number">Section 01</div>
+<h2>Congress Reaches December 11 Funding Deal: Medicare Physician Pay Extended Through March as Shutdown Threat Subsides &mdash; What the Three-Month Fix Means for Your 2027 Budget</h2>
+
+<p>Congress acted on its December 11 government funding deadline. The House passed a continuing resolution 344&ndash;74 on December 9 that includes a temporary Medicare physician payment increase through March 31, 2027. The Senate stopgap bill also includes a Medicare physician pay boost. The result: the 2.5% Medicare payment cliff has been headed off temporarily, with physician payments set to rise 2.365% (non-APM clinicians) and 1.864% (qualifying APM participants) through March 31, 2027 &mdash; instead of falling 2.31% on January 1.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value success">+2.365%</div><div class="stat-label">Temporary Medicare physician payment increase through March 31, 2027 (non-APM clinicians)</div></div>
+<div class="stat-card"><div class="stat-value success">+1.864%</div><div class="stat-label">Temporary Medicare payment increase through March 31, 2027 (qualifying APM participants)</div></div>
+<div class="stat-card"><div class="stat-value">344&ndash;74</div><div class="stat-label">House vote margin on the December 9 continuing resolution</div></div>
+<div class="stat-card"><div class="stat-value danger">March 31</div><div class="stat-label">Expiration date for temporary payment update &mdash; next Medicare pay cliff</div></div>
+</div>
+
+<h3>What the Three-Month Extension Means for Your Practice</h3>
+<p>The temporary fix is better than nothing but creates three distinct planning obligations:</p>
+<ol>
+<li><strong>Budget for a cliff in Q1 2027.</strong> The temporary update expires March 31. If Congress does not act again before April 1, the 2.31% cut from CMS-1848-F takes effect in Q2 2027. Build your 2027 budget with two scenarios: the extension holds through 2027, and the extension expires March 31.</li>
+<li><strong>Update fee schedules and billing system rates.</strong> Your billing vendor or EHR fee schedule update should reflect the new temporary conversion factor rather than the default CMS-1848-F rate. Contact your vendor now to confirm how they handle the temporary rate.</li>
+<li><strong>Watch the final enacted text.</strong> The House and Senate had competing stopgap bills that differed on healthcare provisions, including prior authorization reform and price transparency. Verify the final enacted text against your compliance checklist once the bill is signed.</li>
+</ol>
+
+<h3>H.R. 9693 Still on the Table for the New Congress</h3>
+<p>The Patients First Act of 2026, which would create a permanent annual Medicare update tied to the Medicare Economic Index, was not included in the stopgap. It carries over to the new Congress as the structural payment reform debate continues. Physician advocacy groups including the AMA will immediately resume lobbying for permanent payment policy in January 2027. Practices with high Medicare volume should follow this closely into Q1.</p>
+
+<div class="callout action">
+<span class="callout-label">Action Required</span>
+<p>Contact your billing system vendor or EHR this week to confirm the January 1 fee schedule update reflects the temporary 2.365% rate &mdash; not the base CMS-1848-F default of $32.63. Some vendors apply the base rate and require manual adjustment for temporary extenders. Plan your Q1 2027 budget with an April 1 cliff scenario.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.healthcarefinancenews.com/news/stopgap-funding-bill-would-give-physicians-temporary-pay-increase" target="_blank">Healthcare Finance News &mdash; Stopgap Funding Bill Would Give Physicians Temporary Pay Increase</a><span class="sep">&bull;</span>
+<a href="https://news.bloomberglaw.com/pharma-and-life-sciences/senate-stopgap-includes-doctor-pay-boost-price-transparency" target="_blank">Bloomberg Law &mdash; Senate Stopgap Includes Doctor Pay Boost, Price Transparency</a><span class="sep">&bull;</span>
+<a href="https://www.ajmc.com/view/house-passes-funding-bill-with-medicare-extenders-as-senate-deal-stalls" target="_blank">AJMC &mdash; House Passes Funding Bill With Medicare Extenders</a><span class="sep">&bull;</span>
+<a href="https://www.medicaldaily.com/house-medicare-doctor-pay-increase-senate-deadline-482281" target="_blank">Medical Daily &mdash; House-Passed Stopgap Would Raise Medicare Doctor Pay for Three Months</a><span class="sep">&bull;</span>
+<a href="https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule" target="_blank">CMS &mdash; CY 2027 PFS Final Rule Fact Sheet (CMS-1848-F)</a>
+</div>
+</section>
+
+<!-- Section 02: Prior Auth -->
+<section class="section" id="prior-auth">
+<div class="section-number">Section 02</div>
+<h2>1 Million Medicare Advantage Members Lose Plans December 31 &mdash; Humana and UnitedHealthcare Exits Reshape Your 2027 Payer Mix and PA Requirements</h2>
+
+<p>The largest combined Medicare Advantage plan withdrawal in recent years completes its run-out on December 31, 2026. Humana and UnitedHealthcare are exiting approximately 1 million members from specific MA plans, with coverage ending at year&rsquo;s end. For physician practices, the market disruption extends beyond individual patients: these plan exits will shift payer mix, alter prior authorization requirements, and affect contracted rates as displaced members transition into new plans or return to Traditional Medicare in the opening weeks of 2027.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value danger">~1 Million</div><div class="stat-label">Medicare Advantage members losing current plans December 31, 2026</div></div>
+<div class="stat-card"><div class="stat-value danger">~600,000</div><div class="stat-label">Humana MA members affected by plan exits for 2027</div></div>
+<div class="stat-card"><div class="stat-value danger">~390,000</div><div class="stat-label">UnitedHealthcare MA members affected by plan exits for 2027</div></div>
+<div class="stat-card"><div class="stat-value">21 days</div><div class="stat-label">Until FHIR PA API mandate (CMS-0057-F) takes effect January 1, 2027</div></div>
+</div>
+
+<h3>Humana: 600,000 Members, Mostly Moveable</h3>
+<p>Humana announced that plan exits for 2027 will impact approximately 600,000 members, concentrated in PPO and regional HMO plans in select markets. Humana said it hopes to transition about 40% of affected members into other Humana MA plans. For practices contracted with Humana, a portion of your existing patient panel may shift from one Humana product to another &mdash; potentially with different tier structures, PA requirements, and referral rules. Verify all PA requirement changes by January 1.</p>
+
+<h3>UnitedHealthcare: 390,000 Members, Concentrated in PPO Plans</h3>
+<p>UnitedHealthcare confirmed it is closing MA coverage for approximately 390,000 members, concentrated in PPO plan types in roughly 140 counties. Members who do not actively choose another plan before coverage ends will return to Original Medicare with a Special Enrollment Period. For practices treating these patients, an influx of Original Medicare patients in January 2027 may affect eligibility verification workflows and PA requirements simultaneously.</p>
+
+<h3>FHIR PA API: 21 Days Out &mdash; Where Payer Compliance Stands</h3>
+<p>With January 1, 2027 approaching, payer compliance with the CMS-0057-F FHIR PA API mandate is uneven. The mandate requires Medicare Advantage organizations, Medicaid managed care plans, and federal exchange issuers to implement four production FHIR APIs. Industry observers report large national payers are further along than regional plans. Practices that have not confirmed their EHR vendor&rsquo;s PA data feed activation should do so immediately.</p>
+
+<div class="callout warning">
+<span class="callout-label">Warning</span>
+<p>MA plan exits create a mid-transition PA compliance risk. Patients moving from one Humana or UHC plan to another may have different PA requirements effective January 1, even when they appear to be on the same payer. Update PA requirements matrices for all Humana and UHC product changes in your market before January 1.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.cbsnews.com/news/humana-unitedhealthcare-end-medicare-advantage-plans/" target="_blank">CBS News &mdash; Humana, UnitedHealthcare Ending Medicare Advantage Plans for 1 Million Seniors</a><span class="sep">&bull;</span>
+<a href="https://www.newsweek.com/united-humana-medicare-advantage-plan-cuts-expected-to-hit-1m-americans-12608001" target="_blank">Newsweek &mdash; United, Humana Medicare Advantage Plan Cuts Expected to Hit 1M Americans</a><span class="sep">&bull;</span>
+<a href="https://www.consumeraffairs.com/news/major-insurers-are-cutting-medicare-advantage-plans-for-2027-100526.html" target="_blank">Consumer Affairs &mdash; Major Insurers Are Cutting Medicare Advantage Plans for 2027</a><span class="sep">&bull;</span>
+<a href="https://www.cms.gov/priorities/electronic-prior-authorization/overview" target="_blank">CMS &mdash; CMS-0057-F Prior Authorization API</a><span class="sep">&bull;</span>
+<a href="https://www.beckershospitalreview.com/finance/5-payers-changing-prior-authorization-policies-in-december/" target="_blank">Becker&rsquo;s Hospital Review &mdash; 5 Payers Changing Prior Authorization Policies in December</a>
+</div>
+</section>
+
+<!-- Section 03: AI & Automation -->
+<section class="section" id="ai-automation">
+<div class="section-number">Section 03</div>
+<h2>RCM Market Forecast to Reach $505.8B by 2035 &mdash; Trinity Health AI Results Prove the Autonomous Revenue Cycle Is No Longer a Pilot</h2>
+
+<p>A December 11, 2026 GlobeNewswire market report projects the global healthcare RCM market will reach $505.8 billion by 2035, driven by AI-enabled revenue cycles that are demonstrating measurable, verifiable production results at health system scale. The report&rsquo;s most compelling evidence: Trinity Health&rsquo;s October 26, 2026 investor call disclosures showing its AI coding tool absorbed 78 new providers and 176 new departments without adding staff, reduced coding FTE by 16 volume-adjusted positions, and improved coding quality by 10% &mdash; directly increasing revenue. Trinity&rsquo;s next step is autonomous coding, not assisted coding.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value success">$505.8B</div><div class="stat-label">Projected global healthcare RCM market size by 2035 (GlobeNewswire, December 11, 2026)</div></div>
+<div class="stat-card"><div class="stat-value success">78</div><div class="stat-label">New providers Trinity Health absorbed using AI coding without adding staff</div></div>
+<div class="stat-card"><div class="stat-value">16 FTE</div><div class="stat-label">Volume-adjusted coding positions reduced by Trinity Health&rsquo;s AI coding tool</div></div>
+<div class="stat-card"><div class="stat-value success">22.7%</div><div class="stat-label">Projected CAGR for AI in RCM market through 2035 (Grand View Research)</div></div>
+</div>
+
+<h3>From Assisted to Autonomous: What Trinity Health&rsquo;s Results Signal</h3>
+<p>Trinity Health, which bills 26.6 million claims per year, has drawn a clear line between coding assist tools and autonomous coding. Its production AI results represent what the industry has been waiting for: a large-system proof point with hard FTE and revenue metrics. The transition from assisted to autonomous coding is the pivotal threshold: assisted tools suggest codes for human validation, while autonomous tools handle coding end-to-end and route edge cases. Trinity&rsquo;s results with assisted coding are strong enough that it has committed to launching autonomous coding.</p>
+
+<h3>Oracle Health: 5 New AI Revenue Cycle Capabilities</h3>
+<p>Oracle Health announced five embedded AI capabilities for revenue cycle, covering: (1) prior authorization decision support, (2) clinical documentation quality integrity, (3) charge capture and integrity, (4) medical coding for professional fees, and (5) appeals management. These tools are embedded in Oracle Health&rsquo;s EHR, operating without a separate API integration. For practices on Oracle Health&rsquo;s platform, these capabilities may be activatable without a new vendor contract.</p>
+
+<h3>Offshore RCM Rethink: The Great Onshoring Shift</h3>
+<p>An emerging trend in revenue cycle management is a reassessment of offshore coding and billing operations. Industry coverage from Outsource Accelerator and e4health describes a &ldquo;Great Reset&rdquo; in which health systems that built offshore RCM operations are reconsidering as onshore AI tools achieve equivalent or superior accuracy at comparable cost. The trigger: when an AI tool handles the same volume as an offshore team at lower error rates, the offshore model&rsquo;s cost advantage disappears while introducing compliance complexity. CoxHealth eliminated 53 medical coding positions in June 2026, citing strategic technology advances.</p>
+
+<div class="callout">
+<span class="callout-label">Key Insight</span>
+<p>The 80% of health systems now exploring or deploying generative AI for RCM represents a structural shift. The question is no longer whether AI belongs in the revenue cycle &mdash; it is whether your deployment architecture captures the full value chain. Trinity Health&rsquo;s results demonstrate that an assisted coding tool delivering 10% quality improvement and 16 FTE reduction in production scale is the new minimum bar for evaluating AI coding vendors.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.globenewswire.com/news-release/2026/12/11/3420060/0/en/healthcare-revenue-cycle-management-market-to-reach-usd-505-8-billion-by-2035-as-health-systems-report-measurable-gains-from-ai-enabled-revenue-cycles.html" target="_blank">GlobeNewswire &mdash; Healthcare RCM Market to Reach USD 505.8 Billion by 2035 (December 11, 2026)</a><span class="sep">&bull;</span>
+<a href="https://www.beckershospitalreview.com/finance/revenue-cycle-management/5-revenue-cycle-ai-results-from-trinity-health/" target="_blank">Becker&rsquo;s Hospital Review &mdash; 5 Revenue Cycle AI Results from Trinity Health</a><span class="sep">&bull;</span>
+<a href="https://www.oracle.com/news/announcement/oracle-health-advances-revenue-cycle-management-with-ai-2026-09-23/" target="_blank">Oracle Health &mdash; Oracle Health Advances Revenue Cycle Management with AI (September 2026)</a><span class="sep">&bull;</span>
+<a href="https://news.outsourceaccelerator.com/hospitals-rethink-offshore-rcm/" target="_blank">Outsource Accelerator &mdash; U.S. Hospitals Rethink Offshore RCM as AI Matures</a><span class="sep">&bull;</span>
+<a href="https://www.grandviewresearch.com/industry-analysis/ai-revenue-cycle-management-market-report" target="_blank">Grand View Research &mdash; AI in Revenue Cycle Management Market</a>
+</div>
+</section>
+
+<!-- Section 04: Coding -->
+<section class="section" id="coding">
+<div class="section-number">Section 04</div>
+<h2>CPT 2027: 453 Changes Take Effect January 1 &mdash; The Maternity Code Global Deletion, Cardiac Contractility Modulation Codes, and PLA Updates Not in Your Printed Book</h2>
+
+<p>The CPT 2027 code set, effective January 1, represents the most extensive update in recent years: 453 total editorial changes comprising 299 new codes, 80 deletions, and 74 revisions. Three changes stand out for their revenue impact on physician practices: the elimination of global maternity care codes, new cardiac contractility modulation codes, and a set of Proprietary Laboratory Analyses (PLA) code changes that are <strong>NOT in any printed CPT 2027 book</strong>.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value">453</div><div class="stat-label">Total CPT 2027 editorial changes (299 new, 80 deleted, 74 revised)</div></div>
+<div class="stat-card"><div class="stat-value danger">21 days</div><div class="stat-label">Until CPT 2027 takes effect January 1, 2027</div></div>
+<div class="stat-card"><div class="stat-value danger">17</div><div class="stat-label">New PLA codes (0699U&ndash;0715U) effective January 1 &mdash; NOT in printed CPT 2027 books</div></div>
+<div class="stat-card"><div class="stat-value danger">11</div><div class="stat-label">PLA codes being deleted January 1 &mdash; also not in printed books</div></div>
+</div>
+
+<h3>Maternity Care Global Codes: Eliminated in CPT 2027</h3>
+<p>The global maternity care codes that have governed obstetrical billing for decades are deleted in CPT 2027. The four phases of maternity care &mdash; antepartum, delivery, postpartum, and global &mdash; are now reported separately. This is the most disruptive CPT change for OB/GYN and family medicine practices delivering obstetric care. CMS has proposed either adopting the new CPT 2027 maternity codes or creating HCPCS Level II codes to retain the current billing structure. Practices should monitor CMS guidance for the final determination. If CMS adopts the new codes, all obstetric billing protocols require updates before January 1.</p>
+
+<h3>Cardiac Contractility Modulation Codes: New Revenue Opportunity</h3>
+<p>CPT 2027 adds codes 33290&ndash;33297 and 33308&ndash;33309 for permanent cardiac contractility modulation (CCM), a device-based heart failure therapy. Additionally, three new codes (33994, 33996, 33998) cover insertion and removal of left heart ventricular assist devices (VADs). For cardiology and cardiac surgery practices, these new codes represent a revenue opportunity for procedures previously billed under unlisted codes.</p>
+
+<h3>Critical Alert: PLA Codes Not in Your Printed CPT 2027 Book</h3>
+<p>AAPC has issued a specific alert: 17 new PLA codes (0699U&ndash;0715U) are effective January 1, 2027 but were added after the CPT 2027 print deadline and are therefore absent from all printed CPT 2027 books. Additionally, 11 PLA codes are being deleted. Any practice or lab that bills these affected codes must obtain the digital update from AAPC Codify or the AMA directly &mdash; the printed book is not sufficient. Practices relying on printed books will begin January billing with incorrect PLA codes, resulting in rejections and payment delays.</p>
+
+<div class="callout action">
+<span class="callout-label">Action Required</span>
+<p>If your practice bills PLA codes, verify your code list against the AAPC digital update &mdash; not your printed CPT 2027 book. Configure all 17 new PLA codes (0699U&ndash;0715U) in your charge description master before January 1. Remove the 11 deleted codes from your encounter forms to prevent January 1 rejections.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.aapc.com/blog/94466-learn-whats-new-in-cpt-2027/" target="_blank">AAPC &mdash; Learn What&rsquo;s New in CPT 2027</a><span class="sep">&bull;</span>
+<a href="https://www.aapc.com/blog/94521-pla-code-changes-for-cpt-2027/" target="_blank">AAPC &mdash; PLA Code Changes for CPT 2027</a><span class="sep">&bull;</span>
+<a href="https://x.com/aapcstaff/status/2120171456017416496" target="_blank">AAPC Staff on X &mdash; PLA Code Alert</a><span class="sep">&bull;</span>
+<a href="https://carecloud.com/continuum/2027-cpt-code-changes/" target="_blank">CareCloud &mdash; 2027 CPT Code Changes</a><span class="sep">&bull;</span>
+<a href="https://www.allzonems.com/newsletters/annual-cpt-code-updates/" target="_blank">AllZone MS &mdash; Annual CPT Code Updates</a><span class="sep">&bull;</span>
+<a href="https://www.medfactorinc.com/cpt-2027-new-codes/" target="_blank">MedFactor &mdash; CPT 2027 Codes: New, Revised and Retired Jan. 1</a>
+</div>
+</section>
+
+<!-- Section 05: Revenue Velocity -->
+<section class="section" id="revenue-velocity">
+<div class="section-number">Section 05</div>
+<h2>MIPS 2026 Performance Year Ends December 31 &mdash; The 9% Medicare Penalty Window Is Now Open for 300,000+ Eligible Clinicians</h2>
+
+<p>The 2026 MIPS performance year closes on December 31. Every quality measure, improvement activity, and Promoting Interoperability attestation must be completed by year end. The submission window opens January 4, 2027 and closes March 31, 2027 at 8 p.m. EST. Clinicians who fail to submit face a 9% negative Medicare payment adjustment in 2028. The MIPS performance threshold remains at 75 points &mdash; unchanged from 2025. CMS has proposed sunsetting traditional MIPS after the 2028 performance period in the CY 2027 PFS rule, making 2026 among the final reporting years under the current structure.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value danger">Dec 31</div><div class="stat-label">MIPS 2026 performance year close &mdash; non-extendable deadline</div></div>
+<div class="stat-card"><div class="stat-value danger">&minus;9%</div><div class="stat-label">Medicare payment adjustment for non-reporting clinicians in 2028</div></div>
+<div class="stat-card"><div class="stat-value">75 pts</div><div class="stat-label">2026 MIPS performance threshold (unchanged from 2025)</div></div>
+<div class="stat-card"><div class="stat-value">Jan 4&ndash;Mar 31</div><div class="stat-label">2026 MIPS data submission window opening in 2027</div></div>
+</div>
+
+<h3>KPI Benchmarks (MGMA 2026 / HFMA MAP Key)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Metric</th><th>Top Quartile</th><th>Median</th><th>Concern Threshold</th></tr></thead>
+<tbody>
+<tr><td><strong>Days in A/R</strong></td><td class="kpi-target">&lt;30 days</td><td>35&ndash;36 days</td><td class="kpi-warning">&gt;50 days</td></tr>
+<tr><td><strong>Net Collection Rate</strong></td><td class="kpi-target">97&ndash;99%</td><td>96%</td><td class="kpi-warning">&lt;95%</td></tr>
+<tr><td><strong>Clean Claims Rate (first pass)</strong></td><td class="kpi-target">&ge;98%</td><td>95&ndash;96%</td><td class="kpi-warning">&lt;90%</td></tr>
+<tr><td><strong>Denial Rate</strong></td><td class="kpi-target">&lt;5%</td><td>8&ndash;10%</td><td class="kpi-warning">&gt;10%</td></tr>
+<tr><td><strong>Cost to Collect</strong></td><td class="kpi-target">2&ndash;4% of NPR</td><td>5&ndash;6%</td><td class="kpi-warning">&gt;8%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Five Revenue Velocity Priorities for the Final 20 Days</h3>
+<ol>
+<li><strong>Complete MIPS improvement activities by December 31.</strong> Most improvement activities require a minimum 90-day performance period. Run a MIPS readiness check with your registry or QCDR before December 15 to identify gaps.</li>
+<li><strong>Confirm Promoting Interoperability attestation is complete.</strong> PI attestation is part of your MIPS composite score. If you use a MIPS registry, confirm they will submit your PI data before the January 4 submission window opens.</li>
+<li><strong>Submit all Q4 encounters by December 20.</strong> Claims submitted by December 20 have the highest probability of adjudicating within 2026, reducing year-end AR. The final 20 billing days are your highest-ROI revenue activity.</li>
+<li><strong>Work the 90-day AR bucket.</strong> Q3 2026 denials approaching timely filing deadlines for major commercial payers (typically 90&ndash;180 days) require immediate attention. Build a priority worklist from your PM system by dollar value.</li>
+<li><strong>Prepare MIPS submission documentation.</strong> Compile your quality measure denominators, eligible patient counts, and performance rates before the January 4 window opens. Last-minute data pulls create errors and missed deadlines.</li>
+</ol>
+
+<div class="callout warning">
+<span class="callout-label">Bottom Line</span>
+<p>The 9% negative MIPS adjustment compounds in 2028 budget planning as Medicare revenue drops simultaneously with potential CMS-1848-F rate changes. The December 31 close is non-extendable &mdash; every day matters. If your MIPS composite score is below 75 points, there is still time to close the gap in the final 20 days of the performance year.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://qpp.cms.gov/resources/timeline" target="_blank">CMS QPP &mdash; Timeline and Important Deadlines</a><span class="sep">&bull;</span>
+<a href="https://mdinteractive.com/mips-blog/2026-mips-reporting-key-dates-and-deadlines-know" target="_blank">MDInteractive &mdash; 2026 MIPS Reporting: Key Dates and Deadlines</a><span class="sep">&bull;</span>
+<a href="https://vizier.health/solutions/united-states/mips-guide/" target="_blank">Vizier Health &mdash; 2026 Complete Guide to MIPS</a><span class="sep">&bull;</span>
+<a href="https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule" target="_blank">CMS &mdash; CY 2027 PFS Final Rule (CMS-1848-F)</a><span class="sep">&bull;</span>
+<a href="https://www.hfma.org/revenue-cycle-management/revenue-cycle-benchmarking/" target="_blank">HFMA MAP Keys &mdash; Physician Group Benchmarks</a>
+</div>
+</section>
+
+<!-- Section 06: Tech Spotlight -->
+<section class="section" id="tech-spotlight">
+<div class="section-number">Section 06</div>
+<h2>Technology Spotlight: Healthcare CFOs Rethink Offshore RCM as AI Matures &mdash; Oracle Health&rsquo;s 5-Tool AI Launch and the Great Onshoring Shift</h2>
+
+<p>The revenue cycle technology landscape in December 2026 is defined by two converging trends: the emergence of proven AI production results and a simultaneous re-examination of offshore coding and billing models. The collision of these forces is reshaping vendor evaluation criteria for 2027 and creating new competitive dynamics among RCM technology providers.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value">5</div><div class="stat-label">New embedded AI revenue cycle capabilities launched by Oracle Health (September 2026)</div></div>
+<div class="stat-card"><div class="stat-value danger">53</div><div class="stat-label">Coding positions eliminated by CoxHealth in June 2026 citing AI-driven automation</div></div>
+<div class="stat-card"><div class="stat-value success">80%</div><div class="stat-label">Health systems now exploring or deploying generative AI for RCM</div></div>
+<div class="stat-card"><div class="stat-value success">$120M</div><div class="stat-label">Candid Health 2026 fundraising round &mdash; largest single RCM AI raise of the year</div></div>
+</div>
+
+<h3>Oracle Health: Embedded AI vs. Point Solutions</h3>
+<p>Oracle Health&rsquo;s five-capability AI announcement operates inside Oracle Health&rsquo;s EHR &mdash; no separate API integration, no additional BAA, and no data-leaving-the-EHR architecture. For the 25&ndash;30% of physician practices on Oracle Health platforms, these capabilities may be activatable without a new vendor contract. Practices on Oracle Health should contact their account representative to understand activation timelines and pricing for prior authorization decision support, clinical documentation integrity, charge capture, medical coding, and appeals management.</p>
+
+<h3>The Great Onshoring Shift</h3>
+<p>Coverage from Outsource Accelerator and e4health describes a structural reassessment of offshore RCM operations. The analysis: AI coding tools operating at scale achieve comparable or superior accuracy to offshore teams at a total cost (licensing + operations) that eliminates the offshore labor arbitrage advantage. Beyond cost, offshore operations introduce compliance complexity &mdash; BAA structures covering subcontractors who handle PHI, offshore data processing under HIPAA&rsquo;s omnibus rule, and state privacy law variations. As AI tools demonstrate production-scale results, health system CFOs are questioning whether the offshore model&rsquo;s risk/benefit ratio still makes sense.</p>
+
+<h3>RCM Technology Stack: What to Evaluate in 2027</h3>
+<div class="tech-stack">
+<div class="stack-layer">
+<div class="stack-label gen-ai">Autonomous AI</div>
+<div class="stack-desc">End-to-end coding decisions, appeal letter drafting, PA narrative generation &mdash; human review for edge cases only</div>
+</div>
+<div class="stack-layer">
+<div class="stack-label ai-ml">AI/ML Assist</div>
+<div class="stack-desc">Code suggestions, denial prediction, eligibility risk scoring &mdash; human validates every output</div>
+</div>
+<div class="stack-layer">
+<div class="stack-label rpa">RPA Foundation</div>
+<div class="stack-desc">Claims submission, eligibility batch checks, ERA processing, portal navigation &mdash; rules-based execution</div>
+</div>
+</div>
+
+<div class="callout">
+<span class="callout-label">Key Insight</span>
+<p>The CoxHealth elimination of 53 coding positions is not an outlier &mdash; it is the production-scale signal that AI coding is crossing from pilot to operational deployment. Practices evaluating AI coding tools in 2027 should require production-scale case studies, not pilot data, with specific FTE reduction and accuracy metrics from live environments.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.oracle.com/news/announcement/oracle-health-advances-revenue-cycle-management-with-ai-2026-09-23/" target="_blank">Oracle Health &mdash; Oracle Health Advances Revenue Cycle Management with AI (September 2026)</a><span class="sep">&bull;</span>
+<a href="https://revcycleai.com/blog/coxhealth-53-rcm-coding-jobs-cut-automation/" target="_blank">RevCycleAI &mdash; CoxHealth Cuts 53 RCM Coding Roles</a><span class="sep">&bull;</span>
+<a href="https://news.outsourceaccelerator.com/hospitals-rethink-offshore-rcm/" target="_blank">Outsource Accelerator &mdash; U.S. Hospitals Rethink Offshore RCM as AI Matures</a><span class="sep">&bull;</span>
+<a href="https://www.e4.health/thegreatreset/" target="_blank">e4health &mdash; The Great Reset: AI and On-Shore Innovation Reshaping Healthcare Revenue Operations</a><span class="sep">&bull;</span>
+<a href="https://newmarketpitch.com/blogs/news/ai-revenue-cycle-management-funding-news" target="_blank">New Market Pitch &mdash; AI Revenue Cycle Management Funding News October 2026</a>
+</div>
+</section>
+
+<!-- Section 07: Compliance -->
+<section class="section" id="compliance">
+<div class="section-number">Section 07</div>
+<h2>Compliance Corner: Three December 31 Clocks, Two January 19 Comment Deadlines &mdash; The Most Compressed End-of-Year Compliance Period in Recent Memory</h2>
+
+<p>The final 20 days of 2026 carry more simultaneous compliance obligations than any recent year-end. Three deadlines expire on December 31 and two comment periods close on January 19 &mdash; before most practices have finished their January AR analysis.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value danger">Dec 31</div><div class="stat-label">MIPS 2026 performance year close &mdash; 9% penalty risk for non-performance</div></div>
+<div class="stat-card"><div class="stat-value danger">Dec 31</div><div class="stat-label">MIPS exception application window closes</div></div>
+<div class="stat-card"><div class="stat-value">Jan 1</div><div class="stat-label">CMS-9882-F cost-sharing phone estimate provisions and updated price transparency take effect</div></div>
+<div class="stat-card"><div class="stat-value">Jan 19</div><div class="stat-label">Comment deadline for CRUSH (CMS-6098-P) and CMS-0062-P drug PA proposed rules</div></div>
+</div>
+
+<h3>December 31: MIPS Performance Year and Exception Window</h3>
+<p>December 31 is the last day to complete all MIPS quality measure reporting, improvement activities, and Promoting Interoperability attestation. The MIPS exception application window &mdash; covering hardship exceptions, extreme and uncontrollable circumstances, and voluntary exemptions &mdash; also closes December 31. Practices that believe they qualify for a MIPS hardship exception must submit before year-end. The exception application and the data submission are separate processes.</p>
+
+<h3>January 1: CMS-9882-F Phase-In Continues</h3>
+<p>The Transparency in Coverage Final Rule (CMS-9882-F) phase-in continues January 1, 2027. New provisions include updated cost-sharing phone estimate requirements for payers and enhanced price comparison tool obligations. While these obligations fall primarily on health plans, they create an opportunity for physician practices: payers must now publish more detailed in-network rate information, which practices can use to audit contracted rate compliance and identify underpayment patterns.</p>
+
+<h3>January 19 Comment Deadlines: CRUSH and Drug PA</h3>
+<p>Both the CRUSH proposed rule (CMS-6098-P) and the CMS-0062-P drug prior authorization proposed rule have comment deadlines of January 19, 2027. CRUSH would impose a universal 30-day deadline for all Medicare enrollment change reporting and require MA-only providers to also enroll in Original Medicare. CMS-0062-P would extend electronic prior authorization requirements to prescription drugs for certain payers. Practices in specialties primarily billing MA plans should assess the CRUSH cross-enrollment requirement and submit comments by January 19.</p>
+
+<h3>MIPS Is Being Sunsetted &mdash; But Not Yet</h3>
+<p>CMS has proposed sunsetting traditional MIPS after the 2028 performance period. If finalized, the 2026 and 2027 performance years are the second-to-last and last years under the current structure. Begin assessing your practice&rsquo;s options under MIPS Value Pathways (MVPs). The MVP registration deadline for 2026 passed November 30 &mdash; plan for 2027 MVP registration, which typically opens in spring.</p>
+
+<div class="callout action">
+<span class="callout-label">Action Required</span>
+<p>If your practice qualifies for a MIPS hardship exception (significant EHR hardship, disaster, or similar), the application must be submitted before December 31. Do not wait for the January data submission window &mdash; the hardship exception and data submission are separate processes with the same December 31 deadline for the exception.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://qpp.cms.gov/resources/timeline" target="_blank">CMS QPP &mdash; 2026 MIPS Timeline</a><span class="sep">&bull;</span>
+<a href="https://www.billingservicequotes.com/resources/weekly-news/cms-transparency-in-coverage-rules-2026" target="_blank">CMS &mdash; CMS-9882-F Transparency in Coverage</a><span class="sep">&bull;</span>
+<a href="https://www.cms.gov/newsroom/press-releases/cms-crush-proposed-rule-aims-reap-nearly-90-billion-taxpayers-savings-targeting-fraud-across" target="_blank">CMS &mdash; CRUSH Proposed Rule (CMS-6098-P)</a><span class="sep">&bull;</span>
+<a href="https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards" target="_blank">Federal Register &mdash; CMS-0062-P Drug PA Proposed Rule</a><span class="sep">&bull;</span>
+<a href="https://www.onhealthcare.tech/p/sometimes-interoperability-is-just" target="_blank">On Healthcare Tech &mdash; CMS Interoperability and Transparency Analysis</a>
+</div>
+</section>
+
+<!-- Section 08: Independent Practice -->
+<section class="section" id="independent-practice">
+<div class="section-number">Section 08</div>
+<h2>Independent Practice Watch: 54% of Independent Practices Report Rising Financial Pressure in 2026 &mdash; Veradigm Survey and 2027 Survival Benchmarks</h2>
+
+<p>A 2026 Veradigm survey of 360 independent practice leaders found that 54% experienced an increase in financial pressure over the prior year &mdash; a figure that climbs to 82% among practices with more than 40 clinicians. Rising operating costs are cited as the number one threat by 46% of respondents. Perhaps most concerning for revenue cycle performance: only 24% of independent practices report clear visibility into where their revenue leaks, and 48% say their denial rates are rising.</p>
+
+<p>The backdrop is structural as well as cyclical. A Physicians Advocacy Institute and Avalere analysis found that just 36.1% of practices remain physician-owned &mdash; down 48.5% since 2018, with hospitals and corporate entities acquiring 85,000 physician practices over that period. Clinics and physician groups made up nearly 30% of healthcare bankruptcy filings in the first half of 2026, on pace for the highest annual total since 2019.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value danger">54%</div><div class="stat-label">Independent practice leaders reporting increased financial pressure in 2026 (Veradigm)</div></div>
+<div class="stat-card"><div class="stat-value danger">36.1%</div><div class="stat-label">Share of practices still physician-owned (Physicians Advocacy Institute/Avalere, 2026)</div></div>
+<div class="stat-card"><div class="stat-value danger">24%</div><div class="stat-label">Share of independent practices with clear revenue visibility (Veradigm)</div></div>
+<div class="stat-card"><div class="stat-value danger">48%</div><div class="stat-label">Share of independent practices reporting rising denial rates (Veradigm)</div></div>
+</div>
+
+<h3>Where You Should Be &mdash; 2026 Independent Practice Benchmark Scorecard</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>KPI</th><th>Independent Practice Target</th><th>Health System Benchmark</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td><strong>Days in A/R</strong></td><td class="kpi-target">&lt;38 days</td><td class="kpi-target">&lt;35 days</td><td class="kpi-warning">3&ndash;5 days</td></tr>
+<tr><td><strong>Net Collection Rate</strong></td><td class="kpi-target">&ge;97%</td><td class="kpi-target">&ge;98%</td><td class="kpi-warning">1 point</td></tr>
+<tr><td><strong>Clean Claims Rate</strong></td><td class="kpi-target">&ge;96%</td><td class="kpi-target">&ge;97%</td><td class="kpi-warning">1 point</td></tr>
+<tr><td><strong>Denial Rate</strong></td><td class="kpi-target">&lt;8%</td><td class="kpi-target">&lt;5%</td><td class="kpi-warning">2&ndash;3 points</td></tr>
+<tr><td><strong>Cost to Collect</strong></td><td class="kpi-target">5&ndash;7% NPR</td><td class="kpi-target">3&ndash;4% NPR</td><td class="kpi-warning">2&ndash;3 points</td></tr>
+<tr><td><strong>Revenue Visibility</strong></td><td>Only 24% have visibility</td><td>85%+ have dashboards</td><td class="kpi-warning">25+ points</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>The Visibility Gap: Why Only 24% Know Where Revenue Goes</h3>
+<p>The 76% of independent practices without clear revenue visibility face a compound problem: they cannot prioritize where to invest in RCM improvement because they do not know their largest leak points. The most common invisible revenue leaks identified by RCM auditors: (1) systematic undercoding of E/M levels, (2) unbilled ancillary services at the encounter level, (3) unworked small-dollar denials that aggregate to significant totals, and (4) missed annual wellness visits or preventive services that were delivered but not billed separately.</p>
+<p>A revenue visibility dashboard does not require enterprise technology. A monthly report combining four metrics &mdash; denial rate by payer, days-in-AR by payer, unbilled encounter rate, and write-off rate by denial reason &mdash; provides the operational intelligence most practices need.</p>
+
+<div class="callout action">
+<span class="callout-label">Action Required</span>
+<p>Run a revenue leak audit before December 31. Pull your practice&rsquo;s denial report by payer and reason code for October&ndash;December 2026. Identify your top three denial reasons and your highest-dollar-value payer denial patterns. These are your Q1 2027 workflow improvement priorities.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://veradigm.com/img/resource-veradigm-state-of-independent-practice-2026-wp.pdf" target="_blank">Veradigm &mdash; The State of Independent Practice in 2026</a><span class="sep">&bull;</span>
+<a href="https://veradigm.com/veradigm-news/independent-medical-practice-challenges/" target="_blank">Veradigm &mdash; Independent Medical Practice Challenges in 2026</a><span class="sep">&bull;</span>
+<a href="http://claimity.ai/independent-practice-survival-guide-financial-pressures-2026" target="_blank">Claimity.ai &mdash; The Independent Practice Survival Guide: Financial Pressures Shaping 2026</a><span class="sep">&bull;</span>
+<a href="https://www.lugpa.org/importance-of-independent-practice" target="_blank">Physicians Advocacy Institute &mdash; Importance of Independent Practice</a><span class="sep">&bull;</span>
+<a href="https://comparepracticetools.com/benchmarks" target="_blank">ComparePracticeTools &mdash; Independent Practice Benchmarks</a>
+</div>
+</section>
+
+<!-- Section 09: Specialty -->
+<section class="section" id="specialty">
+<div class="section-number">Section 09</div>
+<h2>Specialty RCM Spotlight: Primary Care, Cardiology, Orthopedics, Oncology, Radiology, and Mental Health &mdash; What Changes January 1</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Specialty</th><th>Key January 1, 2027 Update</th><th>Data Point</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Primary Care</strong></td>
+<td>MIPS December 31 performance year close: last chance to meet quality measure thresholds; complete all outstanding G0439 (AWV subsequent) closures before December 31 for 2026 preventive encounters</td>
+<td>9% Medicare penalty risk for non-reporting; AWV forfeited if not billed before year-end</td>
+</tr>
+<tr>
+<td><strong>Cardiology</strong></td>
+<td>New CPT 33290&ndash;33297 and 33308&ndash;33309 codes for cardiac contractility modulation devices; modifier 25 E/M same-day cut (20%) confirmed January 1; MA plan exits (Humana/UHC) will shift payer mix and PA requirements</td>
+<td>CCM device billing previously required unlisted codes; new CPT 2027 codes enable cleaner claims and faster adjudication</td>
+</tr>
+<tr>
+<td><strong>Orthopedics</strong></td>
+<td>New left heart VAD codes (33994, 33996, 33998) relevant to cardiac surgery subspecialists; PLA code deletions may affect practices with in-house labs; implant-specific HCPCS codes remain most underbilled item on orthopedic ASC claims</td>
+<td>Verify implant-specific J-code capture before December 31 year-end reconciliation</td>
+</tr>
+<tr>
+<td><strong>Oncology</strong></td>
+<td>340B modifier configuration deadline: JG (covered entities), TB (exempt), XX (non-340B drugs) must be active for OPPS claims January 1; 340B drug reimbursement drops from ASP+6% to ASP&ndash;28% for applicable covered entities</td>
+<td>Configure 340B modifier mapping in your CDM before December 20 &mdash; 34-percentage-point payment swing</td>
+</tr>
+<tr>
+<td><strong>Radiology</strong></td>
+<td>Sleep study codes 95800, 95801, and 95806 split into separate technical and professional components in CPT 2027; AI-assisted radiology codes (0691T series) remain Category III; monitor for CPT 2027 Category I conversion</td>
+<td>Sleep study code split requires re-billing setup; verify technical/professional component configuration in your PM system before January 1</td>
+</tr>
+<tr>
+<td><strong>Mental Health</strong></td>
+<td>Collaborative Care Management codes G0568&ndash;G0570 activate January 1, replacing legacy HCPCS G-codes; configure billing systems before December 31; mental health parity enforcement increasing under MHPAEA final rule</td>
+<td>CoCM initial G0568, subsequent G0569, additional 30-min G0570; payers may require new authorization under new code numbers</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>Primary Care Deep-Dive: MIPS and AWV Are the December Priorities</h3>
+<p>Primary care practices face a two-front December close: MIPS performance and annual wellness visits. Medicare Part B covers one G0439 (subsequent AWV) per calendar year, and patients who received a 2025 AWV but not a 2026 AWV have through December 31. Practices with an automated AWV recall system should run a December pull of patients in this gap and schedule them before year-end. The revenue uplift from maximizing AWV completion in December is among the highest-ROI activities available to primary care without additional infrastructure.</p>
+
+<h3>Cardiology: MA Plan Exits Create Immediate PA Risk for January Procedures</h3>
+<p>Cardiology practices in Humana and UHC markets face a specific risk from the MA plan exits: cardiac imaging (echo, stress tests, nuclear cardiology) has high prior authorization requirements. When patients transition between MA plans in January 2027, prior authorization from their old plan does not carry over to their new plan. Any imaging procedure pre-authorized under a plan that terminated December 31 requires new authorization under the new plan. Cardiology billing teams should build a January 2027 PA re-verification workflow specifically for patients transitioning from terminated Humana and UHC plans.</p>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule" target="_blank">CMS &mdash; CY 2027 PFS Final Rule (CMS-1848-F)</a><span class="sep">&bull;</span>
+<a href="https://www.aapc.com/blog/94521-pla-code-changes-for-cpt-2027/" target="_blank">AAPC &mdash; PLA Code Changes for CPT 2027</a><span class="sep">&bull;</span>
+<a href="https://www.aapc.com/blog/94466-learn-whats-new-in-cpt-2027/" target="_blank">AAPC &mdash; Learn What&rsquo;s New in CPT 2027</a><span class="sep">&bull;</span>
+<a href="https://www.cbsnews.com/news/humana-unitedhealthcare-end-medicare-advantage-plans/" target="_blank">CBS News &mdash; Humana, UnitedHealthcare Ending Medicare Advantage Plans for 1 Million Seniors</a><span class="sep">&bull;</span>
+<a href="https://www.federalregister.gov/documents/2026/11/06/2026-22739/medicare-program-hospital-outpatient-prospective-payment" target="_blank">CMS &mdash; CY 2027 OPPS/ASC Final Rule (340B Modifiers)</a>
+</div>
+</section>
+
+<!-- Section 10: Action Items -->
+<section class="section" id="action-items">
+<div class="section-number">Section 10</div>
+<h2>This Week&rsquo;s Action Items &mdash; 10-Step December 11&ndash;17 Checklist</h2>
+
+<ul class="checklist">
+<li>
+<div class="check-box"></div>
+<div><strong>Update fee schedules for the temporary 2.365% Medicare rate (complete by December 15)</strong> &mdash; Contact your billing system vendor or EHR to confirm the January 1 conversion factor reflects the temporary extender rate &mdash; not the base CMS-1848-F default of $32.63. Build a March 31, 2027 calendar reminder for the next Medicare pay cliff.</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Update PA requirement matrices for Humana and UHC plan transitions (complete by December 15)</strong> &mdash; Identify patients currently covered by terminating Humana and UHC MA plans. Verify their new plan enrollment and update PA requirements for procedures scheduled in January. Old authorizations do not transfer to new plans.</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Configure CPT 2027 PLA codes from digital source (complete by December 20)</strong> &mdash; Obtain AAPC digital CPT 2027 update for PLA codes 0699U&ndash;0715U. Remove the 11 deleted PLA codes from your charge description master. Do not rely on printed CPT 2027 books for PLA codes.</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Configure 340B modifiers JG, TB, XX (applicable practices, complete by December 20)</strong> &mdash; Outpatient practices billing 340B-acquired drugs must have these three modifiers active for OPPS claims on January 1. Incorrect modifier assignment results in payment at ASP&ndash;28% instead of ASP+6% &mdash; a 34-percentage-point difference.</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Run MIPS readiness check with your registry or QCDR (complete by December 15)</strong> &mdash; Pull your current MIPS composite score and identify any quality measure gaps. The December 31 performance year close is non-extendable. Contact your QCDR if you need data submission assistance.</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Submit MIPS hardship exception if applicable (deadline December 31)</strong> &mdash; If your practice qualifies for a MIPS hardship exception, applications close December 31. This is separate from data submission and cannot be filed after year-end.</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Configure CPT 2027 maternity and cardiac codes in your CDM (applicable practices, complete by December 20)</strong> &mdash; OB/GYN and family medicine practices delivering obstetric care must decide how to code January 1 deliveries pending CMS guidance on maternity code adoption. Cardiology practices should configure cardiac contractility modulation codes 33290&ndash;33297 and 33308&ndash;33309 now.</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Build January 2027 PA re-verification workflow for MA plan transitions (complete by December 15)</strong> &mdash; For every patient whose Humana or UHC plan terminates December 31, create a PA re-verification task in January for any procedure with prior authorization. Old authorizations do not transfer to new plans.</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Configure CoCM billing codes G0568&ndash;G0570 and sleep study split codes (applicable practices, complete by December 31)</strong> &mdash; Mental health and primary care practices using the Collaborative Care Management model must configure G0568, G0569, and G0570 before January 1. Radiology and sleep practices must split sleep study codes 95800, 95801, and 95806 into technical and professional components.</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Plan CRUSH and CMS-0062-P comment submissions if applicable (deadline January 19, 2027)</strong> &mdash; If your practice contracts as an MA-only provider, the CRUSH proposed rule&rsquo;s cross-enrollment requirement may affect your structure. Comments are due January 19. If you bill prescription drugs under Part B, review CMS-0062-P&rsquo;s electronic PA requirements for drugs.</div>
+</li>
+</ul>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.healthcarefinancenews.com/news/stopgap-funding-bill-would-give-physicians-temporary-pay-increase" target="_blank">Healthcare Finance News &mdash; Stopgap Funding Bill Would Give Physicians Temporary Pay Increase</a><span class="sep">&bull;</span>
+<a href="https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule" target="_blank">CMS &mdash; CY 2027 PFS Final Rule (CMS-1848-F)</a><span class="sep">&bull;</span>
+<a href="https://qpp.cms.gov/resources/timeline" target="_blank">CMS QPP &mdash; 2026 MIPS Timeline</a><span class="sep">&bull;</span>
+<a href="https://x.com/aapcstaff/status/2120171456017416496" target="_blank">AAPC &mdash; CPT 2027 PLA Code Alert</a><span class="sep">&bull;</span>
+<a href="https://www.cbsnews.com/news/humana-unitedhealthcare-end-medicare-advantage-plans/" target="_blank">CBS News &mdash; Humana, UnitedHealthcare MA Plan Exits</a>
+</div>
+</section>
+
+<div class="big-stat">
+<div class="stat-number">~1 Million</div>
+<div class="stat-desc">Approximately one million Medicare Advantage members are losing their current health plans on December 31, 2026 &mdash; the largest combined insurer-driven MA plan withdrawal in recent years &mdash; as Humana exits ~600,000 members and UnitedHealthcare exits ~390,000. Affected members must actively choose a new plan or return to Traditional Medicare. For physician practices, the transition creates payer mix disruption, prior authorization gaps for January procedures, and new contracting dynamics heading into 2027.</div>
+</div>
+<p style="text-align:center;font-size:0.78rem;color:var(--color-text-muted);margin-top:8px;">Sources: CBS News &bull; Newsweek &bull; Consumer Affairs &bull; CMS Medicare Advantage Enrollment Data</p>
+
+<footer class="footer">
+<div class="footer-divider"></div>
+<p><strong>RCM Pulse Weekly</strong> &mdash; Revenue Cycle Management Intelligence for Medical Practices</p>
+<p>Volume 12, Issue 2 &bull; December 11, 2026</p>
+<p>Next issue: December 18, 2026</p>
+<p style="margin-top:16px;font-size:0.76rem;">This newsletter aggregates publicly available information from government sources, professional associations, and industry publications. It does not constitute legal, compliance, or billing advice. Verify all regulatory and coding information against official CMS publications before implementation.</p>
+</footer>
+
+</div>
+<script>
+(function() {
+var bg = document.getElementById('bubbles-bg');
+if (!bg) return;
+var cv = document.createElement('canvas');
+cv.setAttribute('aria-hidden','true');
+cv.style.cssText = 'position:fixed;top:0;left:0;pointer-events:none;z-index:0;';
+bg.parentNode.replaceChild(cv, bg);
+var ctx = cv.getContext('2d');
+function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+var HUES = [0,20,45,80,160,200,250,280,320,345];
+function randHue() {
+return HUES[Math.floor(Math.random()*HUES.length)] + (Math.random()*24-12);
+}
+function makeBubble(fromBottom) {
+var r = 10 + Math.random() * 46;
+var x = r + Math.random() * (cv.width - 2*r);
+var y = fromBottom ? cv.height + r + Math.random()*180 : Math.random()*cv.height;
+return {
+x:x, y:y, r:r,
+hue: randHue(),
+sat: 78 + Math.random()*20,
+lit: 52 + Math.random()*20,
+op: 0.32 + Math.random()*0.26,
+vx: (Math.random()-0.5)*0.8,
+vy: -(0.38 + Math.random()*0.55)
+};
+}
+var bubbles = [];
+for (var i=0;i<28;i++) bubbles.push(makeBubble(false));
+var splats = [];
+var MAX_SPLATS = 220;
+function burst(cx, cy, hueA, hueB) {
+if (splats.length > MAX_SPLATS) return;
+var n = 7 + Math.floor(Math.random()*5);
+for (var k=0;k<n;k++) {
+var angle = Math.random()*Math.PI*2;
+var spd = 1.8 + Math.random()*3.8;
+var hueOptions = [hueA, hueB, (hueA+hueB)/2, hueA+60, hueB-60, hueA-45, hueB+45];
+var hue = hueOptions[Math.floor(Math.random()*hueOptions.length)];
+splats.push({
+x:cx, y:cy,
+r: 3 + Math.random()*9,
+hue: hue,
+sat: 85 + Math.random()*15,
+lit: 55 + Math.random()*25,
+vx: Math.cos(angle)*spd,
+vy: Math.sin(angle)*spd,
+op: 0.85,
+life: 1.0,
+decay: 0.016 + Math.random()*0.024
+});
+}
+}
+var last = 0;
+function tick(now) {
+var dt = Math.min((now - last)/16, 3);
+last = now;
+ctx.clearRect(0,0,cv.width,cv.height);
+for (var i=0;i<bubbles.length;i++) {
+var b = bubbles[i];
+b.x += b.vx*dt;
+b.y += b.vy*dt;
+if (b.x < -b.r) b.x = cv.width + b.r;
+if (b.x > cv.width+b.r) b.x = -b.r;
+if (b.y < -b.r) {
+var nb = makeBubble(true);
+bubbles[i] = nb;
+continue;
+}
+}
+for (var i=0;i<bubbles.length;i++) {
+for (var j=i+1;j<bubbles.length;j++) {
+var a=bubbles[i], b=bubbles[j];
+var dx=b.x-a.x, dy=b.y-a.y;
+var dist=Math.sqrt(dx*dx+dy*dy);
+var minD=a.r+b.r;
+if (dist < minD && dist > 0.01) {
+burst((a.x+b.x)/2, (a.y+b.y)/2, a.hue, b.hue);
+var nx=dx/dist, ny=dy/dist;
+var dv = (a.vx-b.vx)*nx + (a.vy-b.vy)*ny;
+if (dv > 0) {
+a.vx -= dv*nx; a.vy -= dv*ny;
+b.vx += dv*nx; b.vy += dv*ny;
+}
+var sep=(minD-dist)/2+0.5;
+a.x -= nx*sep; a.y -= ny*sep;
+b.x += nx*sep; b.y += ny*sep;
+a.hue = randHue();
+b.hue = randHue();
+}
+}
+}
+for (var i=0;i<bubbles.length;i++) {
+var b=bubbles[i];
+ctx.beginPath();
+ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+ctx.fillStyle = 'hsla('+b.hue+','+b.sat+'%,'+b.lit+'%,'+b.op+')';
+ctx.fill();
+var g=ctx.createRadialGradient(b.x-b.r*0.32,b.y-b.r*0.32,b.r*0.04,b.x,b.y,b.r);
+g.addColorStop(0,'rgba(255,255,255,0.30)');
+g.addColorStop(1,'rgba(255,255,255,0)');
+ctx.beginPath();
+ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+ctx.fillStyle=g;
+ctx.fill();
+}
+for (var i=splats.length-1;i>=0;i--) {
+var s=splats[i];
+s.x += s.vx*dt;
+s.y += s.vy*dt;
+s.vy += 0.05*dt;
+s.vx *= 0.97;
+s.life -= s.decay*dt;
+if (s.life<=0) { splats.splice(i,1); continue; }
+ctx.beginPath();
+ctx.arc(s.x,s.y,Math.max(0.5,s.r*s.life),0,Math.PI*2);
+ctx.fillStyle='hsla('+s.hue+','+s.sat+'%,'+s.lit+'%,'+(s.life*s.op)+')';
+ctx.fill();
+}
+requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
