@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCM Pulse Weekly | December 25, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+--color-bg: #FAFAFA;
+--color-surface: #FFFFFF;
+--color-text: #1A1A2E;
+--color-text-secondary: #4A4A68;
+--color-text-muted: #8888A0;
+--color-accent: #0F5FE0;
+--color-accent-light: #E8F0FE;
+--color-accent-dark: #0A4ABF;
+--color-border: #E8E8EE;
+--color-highlight: #FFF8E1;
+--color-highlight-border: #F5C518;
+--color-success: #0D9F6E;
+--color-success-light: #E6F9F1;
+--color-danger: #DC3545;
+--color-danger-light: #FDE8EA;
+--color-kpi-green: #0D9F6E;
+--color-kpi-amber: #D97706;
+--radius-sm: 6px;
+--radius-md: 10px;
+--radius-lg: 16px;
+--shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+--shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+--shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
+--max-width: 720px;
+}
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+background-color: #ECEEF6;
+background-image:
+radial-gradient(ellipse 160% 32% at 50% 0%, rgba(15,95,224,0.10) 0%, transparent 65%),
+url("data:image/svg+xml,%3Csvg width='28' height='28' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.3' fill='%230F5FE0' opacity='0.055'/%3E%3C/svg%3E");
+background-attachment: fixed;
+color: var(--color-text);
+line-height: 1.7;
+-webkit-font-smoothing: antialiased;
+padding: 48px 16px 72px;
+min-height: 100vh;
+}
+body::before {
+content: '';
+position: fixed;
+top: 0; left: 0; right: 0;
+height: 3px;
+background: linear-gradient(90deg, #0A4ABF 0%, #0F5FE0 55%, #60a5fa 100%);
+z-index: 999;
+}
+.newsletter-wrapper {
+max-width: var(--max-width);
+margin: 0 auto;
+padding: 0 32px;
+background: #ffffff;
+border-top: 3px solid var(--color-accent);
+border-radius: 0 0 8px 8px;
+box-shadow: 0 0 0 1px rgba(15,95,224,0.07), 0 8px 40px rgba(15,95,224,0.09), 0 2px 8px rgba(0,0,0,0.05);
+position: relative;
+z-index: 1;
+}
+#bubbles-bg {
+position: fixed; top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none; overflow: hidden; z-index: 0;
+}
+.bubble {
+position: absolute; bottom: -150px; border-radius: 50%; opacity: 0;
+animation: bubble-rise var(--dur, 14s) var(--delay, 0s) linear infinite;
+}
+@keyframes bubble-rise {
+0% { transform: translateY(0) translateX(0) scale(0.75); opacity: 0; }
+8% { opacity: var(--max-op, 0.16); }
+88% { opacity: var(--max-op, 0.16); }
+100% { transform: translateY(calc(-100vh - 200px)) translateX(var(--dx, 40px)) scale(1.15); opacity: 0; }
+}
+.header { padding: 48px 0 40px; text-align: center; border-bottom: 1px solid var(--color-border); }
+.header-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.header-logo { width: 40px; height: 40px; background: var(--color-accent); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; letter-spacing: -0.5px; }
+.header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--color-text); letter-spacing: -0.5px; }
+.header-subtitle { font-size: 0.9rem; color: var(--color-text-muted); font-weight: 400; margin-top: 4px; }
+.header-meta { display: inline-flex; align-items: center; gap: 16px; margin-top: 16px; font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+.header-meta span { display: flex; align-items: center; gap: 4px; }
+.meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--color-text-muted); }
+.toc { padding: 32px 0; border-bottom: 1px solid var(--color-border); }
+.toc-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-text-muted); font-weight: 600; margin-bottom: 16px; }
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.toc-list li a { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--color-text); font-size: 0.925rem; font-weight: 450; padding: 6px 0; transition: color 0.2s; }
+.toc-list li a:hover { color: var(--color-accent); }
+.toc-num { font-size: 0.75rem; font-weight: 600; color: var(--color-accent); min-width: 20px; }
+.section { padding: 48px 0; border-bottom: 1px solid var(--color-border); }
+.section:last-of-type { border-bottom: none; }
+.section-number { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-accent); font-weight: 600; margin-bottom: 8px; }
+.section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-weight: 700; line-height: 1.3; color: var(--color-text); margin-bottom: 20px; letter-spacing: -0.3px; }
+.section h3 { font-size: 1rem; font-weight: 600; color: var(--color-text); margin-top: 32px; margin-bottom: 12px; }
+.section p { font-size: 0.95rem; color: var(--color-text-secondary); margin-bottom: 16px; }
+.section p strong { color: var(--color-text); font-weight: 600; }
+.section ul, .section ol { padding-left: 20px; margin-bottom: 16px; }
+.section li { font-size: 0.95rem; color: var(--color-text-secondary); margin-bottom: 10px; line-height: 1.65; }
+.section li strong { color: var(--color-text); font-weight: 600; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 20px; text-align: center; }
+.stat-card .stat-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; font-weight: 700; color: var(--color-accent); line-height: 1.1; }
+.stat-card .stat-value.danger { color: var(--color-danger); }
+.stat-card .stat-value.success { color: var(--color-success); }
+.stat-card .stat-label { font-size: 0.78rem; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4; }
+.callout { border-left: 3px solid var(--color-accent); background: var(--color-accent-light); padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 24px 0; }
+.callout p { font-size: 0.9rem; color: var(--color-text); margin: 0; font-weight: 500; line-height: 1.6; }
+.callout.warning { border-left-color: var(--color-highlight-border); background: var(--color-highlight); }
+.callout.action { border-left-color: var(--color-success); background: var(--color-success-light); }
+.callout-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 4px; display: block; }
+.callout .callout-label { color: var(--color-accent); }
+.callout.warning .callout-label { color: var(--color-kpi-amber); }
+.callout.action .callout-label { color: var(--color-success); }
+.table-wrap { overflow-x: auto; margin: 24px 0; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+thead { background: var(--color-bg); }
+th { padding: 12px 16px; text-align: left; font-weight: 600; color: var(--color-text); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 2px solid var(--color-border); }
+td { padding: 12px 16px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary); line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+td strong { color: var(--color-text); font-weight: 600; }
+.kpi-target { color: var(--color-kpi-green); font-weight: 600; }
+.kpi-warning { color: var(--color-kpi-amber); font-weight: 600; }
+.tech-stack { margin: 24px 0; display: flex; flex-direction: column; gap: 8px; }
+.stack-layer { display: flex; align-items: center; gap: 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 14px 16px; }
+.stack-label { min-width: 130px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 4px; text-align: center; }
+.stack-label.gen-ai { background: var(--color-text); color: #fff; }
+.stack-label.ai-ml { background: var(--color-accent); color: #fff; }
+.stack-label.rpa { background: var(--color-accent-light); color: var(--color-accent-dark); }
+.stack-desc { font-size: 0.88rem; color: var(--color-text-secondary); }
+.vendor-group { margin: 20px 0; }
+.vendor-group-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); font-weight: 600; margin-bottom: 8px; }
+.vendor-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.vendor-tag { display: inline-block; padding: 5px 14px; border-radius: 20px; background: var(--color-accent-light); color: var(--color-accent-dark); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.01em; }
+.checklist { list-style: none; padding: 0; margin: 24px 0; }
+.checklist li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--color-border); font-size: 0.925rem; color: var(--color-text-secondary); line-height: 1.55; }
+.checklist li:last-child { border-bottom: none; }
+.check-box { flex-shrink: 0; width: 20px; height: 20px; border: 2px solid var(--color-accent); border-radius: 4px; margin-top: 2px; }
+.checklist li strong { color: var(--color-text); }
+.big-stat { text-align: center; padding: 48px 24px; background: linear-gradient(135deg, #0A4ABF 0%, #0F5FE0 100%); border-radius: var(--radius-lg); margin: 32px 0; color: #fff; }
+.big-stat .stat-number { font-family: 'Playfair Display', Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; margin-bottom: 12px; }
+.big-stat .stat-desc { font-size: 0.95rem; opacity: 0.9; max-width: 520px; margin: 0 auto; line-height: 1.6; }
+.sources { margin-top: 16px; padding-top: 16px; }
+.sources-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); font-weight: 600; margin-bottom: 6px; }
+.sources a { font-size: 0.8rem; color: var(--color-accent); text-decoration: none; transition: color 0.2s; }
+.sources a:hover { color: var(--color-accent-dark); text-decoration: underline; }
+.sources .sep { color: var(--color-text-muted); margin: 0 6px; font-size: 0.75rem; }
+.footer { padding: 40px 0 48px; text-align: center; color: var(--color-text-muted); font-size: 0.82rem; line-height: 1.7; }
+.footer-divider { width: 48px; height: 2px; background: var(--color-border); margin: 0 auto 24px; }
+.footer p { margin-bottom: 8px; }
+@media (max-width: 600px) {
+.newsletter-wrapper { padding: 0 20px; }
+.header { padding: 32px 0 28px; }
+.header h1 { font-size: 1.6rem; }
+.section { padding: 36px 0; }
+.section h2 { font-size: 1.3rem; }
+.stat-row { grid-template-columns: 1fr 1fr; }
+.stat-card .stat-value { font-size: 1.5rem; }
+.big-stat .stat-number { font-size: 2.2rem; }
+.big-stat { padding: 36px 20px; }
+.header-meta { flex-direction: column; gap: 4px; }
+.meta-dot { display: none; }
+.stack-label { min-width: 100px; font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+<canvas id="bubbles-bg" aria-hidden="true"></canvas>
+<div class="newsletter-wrapper">
+
+<header class="header">
+<div class="header-brand">
+<div class="header-logo">RP</div>
+<h1>RCM Pulse Weekly</h1>
+</div>
+<div class="header-subtitle">Revenue Cycle Management Intelligence for Medical Practices</div>
+<div class="header-meta">
+<span>December 25, 2026</span>
+<div class="meta-dot"></div>
+<span>Volume 12, Issue 4</span>
+</div>
+</header>
+
+<nav class="toc">
+<div class="toc-label">In This Issue</div>
+<ol class="toc-list">
+<li><a href="#regulatory"><span class="toc-num">01</span> Final 2027 Fee Schedule Details Practices Still Need to Load: Two New Advance Care Planning Codes, 340B Reporting, and a January 4 Price Transparency Comment Deadline</a></li>
+<li><a href="#prior-auth"><span class="toc-num">02</span> Seven Days, 72 Hours, and 80% Real-Time: The Payer Prior Authorization Commitments Come Due as the January 1 FHIR API Deadline Arrives</a></li>
+<li><a href="#ai-automation"><span class="toc-num">03</span> athenahealth&rsquo;s 80-Feature RCM AI Roadmap: Voice Agents Calling Payers, Express Coding, and 30% More Recovery on Coding Denials &mdash; Company-Reported</a></li>
+<li><a href="#coding"><span class="toc-num">04</span> Coding Corner: The 2.5% Efficiency Adjustment, Two New Advance Care Planning Codes, and Same-Day E/M &mdash; What to Verify Before January 1</a></li>
+<li><a href="#revenue-velocity"><span class="toc-num">05</span> Lake Regional&rsquo;s Cash Turnaround: Daily Cash From $750,000 to Over $1.2 Million by Consolidating Vendors and Moving Patient Payments Online</a></li>
+<li><a href="#tech-spotlight"><span class="toc-num">06</span> Technology Spotlight: Outsourcing Goes End-to-End as Guidehouse Takes Physician RCM and Ascension Extends R1 Through Fiscal 2037</a></li>
+<li><a href="#compliance"><span class="toc-num">07</span> Compliance Corner: FTC Says CMS Price Transparency Compliance Is Not a Safe Harbor &mdash; 24 Health Systems Warned, 519 Hospitals Cited, One Fined in 2026</a></li>
+<li><a href="#independent-practice"><span class="toc-num">08</span> Independent Practice Watch: 94% Have Been Approached to Sell &mdash; and Only 24% Can See Where Revenue Leaks</a></li>
+<li><a href="#specialty"><span class="toc-num">09</span> Specialty RCM Spotlight: Cardiology and Orthopedics Face Mandatory ASM Risk January 1 &mdash; Primary Care, Oncology and Mental Health Notes</a></li>
+<li><a href="#action-items"><span class="toc-num">10</span> This Week&rsquo;s Action Items &mdash; 10-Step December 25&ndash;31 Checklist</a></li>
+</ol>
+</nav>
+
+<section class="section" id="regulatory">
+<div class="section-number">Section 01</div>
+<h2>Final 2027 Fee Schedule Details Practices Still Need to Load: Two New Advance Care Planning Codes, 340B Reporting, and a January 4 Price Transparency Comment Deadline</h2>
+
+<p>The CY 2027 Medicare Physician Fee Schedule final rule (released November 4, 2026; effective January 1, 2027) lowers the conversion factor for qualifying alternative payment model participants from $33.5675 to $32.9548. Reported cuts are 1.83% for APM participants and 2.31% for non-participants, steeper than the July proposal. HFMA published its detailed Part I final rule summary this month, and the details below are the ones most likely to be missed in a holiday-week fee schedule load.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value danger">2.31%</div><div class="stat-label">Final 2027 cut for non-APM clinicians (Becker&rsquo;s)</div></div>
+<div class="stat-card"><div class="stat-value danger">1.83%</div><div class="stat-label">Final 2027 cut for APM participants</div></div>
+<div class="stat-card"><div class="stat-value">$32.9548</div><div class="stat-label">2027 conversion factor for qualifying APM participants (from $33.5675)</div></div>
+<div class="stat-card"><div class="stat-value">Jan. 4</div><div class="stat-label">Comment deadline for the OPPS price transparency standardization RFI (HFMA)</div></div>
+</div>
+
+<h3>Provisions That Change Billing, Not Just Rates</h3>
+
+<ol>
+<li><strong>Two new Advance Care Planning billing codes.</strong> The final rule finalizes two new codes for advance care planning. Confirm your charge master and EHR superbills carry them before January 1.</li>
+<li><strong>Efficiency adjustment carries forward.</strong> The 2026 rule applied a 2.5% reduction to work RVUs for non-time-based codes, and the ACC notes the 2027 proposal upheld it. Time-based services such as most office E/M visits are exempt, so procedure-heavy specialties absorb it.</li>
+<li><strong>340B reporting.</strong> CMS established new 340B reporting requirements; practices with 340B-contracted pharmacy or drug arrangements should ask compliance who owns the new data.</li>
+</ol>
+
+<p>On the facility side, Holland &amp; Knight reports CMS did not finalize any new hospital price transparency policies from its RFIs. The standardization RFI stays open for comment through January 4, 2027, so hospital-affiliated practices can still weigh in.</p>
+
+<div class="callout action">
+<span class="callout-label">Action Required</span>
+<p>Run your top 20 CPT codes through the 2027 rates, confirm the conversion factor your system will load on January 1, and verify the two new advance care planning codes exist in your fee schedule and charge master before the holiday freeze ends.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.cms.gov/newsroom/press-releases/cms-finalizes-cy-2027-physician-fee-schedule-shift-sick-care-healthcare-curb-waste" target="_blank">CMS &mdash; CY 2027 Physician Fee Schedule Final Rule Press Release (Nov. 4, 2026)</a><span class="sep">&bull;</span>
+<a href="https://www.beckershospitalreview.com/finance/cms-deepens-2027-physician-pay-cut-to-2-31-10-things-to-know/" target="_blank">Becker&rsquo;s &mdash; CMS Deepens 2027 Physician Pay Cut to 2.31%</a><span class="sep">&bull;</span>
+<a href="https://www.hfma.org/payment-reimbursement-and-managed-care/cy-2027-physician-fee-schedule-final-rule-summary-part-i/" target="_blank">HFMA &mdash; CY 2027 PFS Final Rule Summary Part I</a><span class="sep">&bull;</span>
+<a href="https://www.hklaw.com/en/insights/publications/2026/11/cms-issues-sweeping-cy-2027-hospital-opps-asc-final-rule" target="_blank">Holland &amp; Knight &mdash; CY 2027 OPPS/ASC Final Rule</a><span class="sep">&bull;</span>
+<a href="https://www.acc.org/Latest-in-Cardiology/Articles/2026/11/05/14/15/CMS-Releases-Final-2027-Medicare-Physician-Fee-Schedule-and-Hospital-OPPS-Rules" target="_blank">ACC &mdash; CMS Releases Final 2027 PFS and OPPS Rules</a>
+</div>
+</section>
+
+<section class="section" id="prior-auth">
+<div class="section-number">Section 02</div>
+<h2>Seven Days, 72 Hours, and 80% Real-Time: The Payer Prior Authorization Commitments Come Due as the January 1 FHIR API Deadline Arrives</h2>
+
+<p>With seven days until January 1, 2027, CMS-0057-F&rsquo;s API requirements take effect: impacted payers must run a Prior Authorization API listing covered items and services and documentation requirements, plus Patient Access, Provider Access and Payer-to-Payer APIs. The operational rules are already live &mdash; since January 1, 2026, payers must answer standard prior authorization requests within seven calendar days and expedited requests within 72 hours.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value success">7 days</div><div class="stat-label">Standard PA decision deadline in force since Jan. 1, 2026 (CMS)</div></div>
+<div class="stat-card"><div class="stat-value success">72 hrs</div><div class="stat-label">Expedited PA decision deadline</div></div>
+<div class="stat-card"><div class="stat-value success">80%</div><div class="stat-label">Share of electronic PA approvals plans pledged to answer in real time by 2027</div></div>
+<div class="stat-card"><div class="stat-value">90 days</div><div class="stat-label">Transition period a new plan must honor existing approvals (payer pledge)</div></div>
+</div>
+
+<p>Cigna, UnitedHealthcare, Humana and Aetna are among the plans in the voluntary industry pledge to adopt standardized, FHIR-based electronic requests on a rolling basis starting January 1, 2027. KFF Health News noted it remains unclear which services will ultimately be released from prior authorization, and meeting the commitment will require support for providers who lack the technology to submit electronically. CMS also announced early adopters of electronic prior authorization solutions on May 13, 2026.</p>
+
+<div class="callout">
+<span class="callout-label">Key Insight</span>
+<p>The pledge and the rule reward the same thing: practices that can submit and track PA requests electronically will see faster answers first. Practices still on fax and phone will see the gap widen in January.</p>
+</div>
+
+<div class="callout warning">
+<span class="callout-label">Watch</span>
+<p>The pledge is voluntary and rolling. Do not assume your payer mix goes electronic on January 1 &mdash; confirm payer by payer, in writing.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.cms.gov/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f" target="_blank">CMS &mdash; Interoperability and Prior Authorization Final Rule (CMS-0057-F)</a><span class="sep">&bull;</span>
+<a href="https://www.cms.gov/newsroom/press-releases/cms-announces-early-adopters-advance-solutions-electronic-prior-authorization-accelerating-momentum" target="_blank">CMS &mdash; Early Adopters of Electronic Prior Authorization (May 13, 2026)</a><span class="sep">&bull;</span>
+<a href="https://kffhealthnews.org/news/article/5-takeaways-from-insurers-pledge-to-improve-prior-authorization/" target="_blank">KFF Health News &mdash; 5 Takeaways From Insurers&rsquo; Prior Authorization Pledge</a><span class="sep">&bull;</span>
+<a href="https://www.healthcaredive.com/news/Payers-promise-standardized-electronic-prior-auths/877432/" target="_blank">Healthcare Dive &mdash; Payers Promise Standardized Electronic Prior Auths</a>
+</div>
+</section>
+
+<section class="section" id="ai-automation">
+<div class="section-number">Section 03</div>
+<h2>athenahealth&rsquo;s 80-Feature RCM AI Roadmap: Voice Agents Calling Payers, Express Coding, and 30% More Recovery on Coding Denials &mdash; Company-Reported</h2>
+
+<p>athenahealth announced more than 80 new and expanded AI revenue cycle features on athenaOne (June 3, 2026 release), including automated insurance selection from a photo of the insurance card, AI copay estimation, expanded payer surveillance and anomaly detection, expanded denial resolution automation, and AI voice agents that handle prior authorization calls, with referrals and claim status planned. Express coding will be sold as an add-on.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value success">80+</div><div class="stat-label">New and expanded AI RCM features on athenaOne (athenahealth)</div></div>
+<div class="stat-card"><div class="stat-value success">30%</div><div class="stat-label">Reported increase in revenue recovery from coding-related denials (company-reported)</div></div>
+<div class="stat-card"><div class="stat-value success">16%</div><div class="stat-label">Reported reduction in insurance-related denials (company-reported)</div></div>
+</div>
+
+<p>These are vendor-reported early results, not independent measurements. TechTarget notes budget concerns and high initial implementation costs remain the top barriers to full AI integration in the revenue cycle. HFMA&rsquo;s coverage of an MDaudit benchmark describes payers and providers both using AI to manage claims &mdash; an arms race in which practices on platforms without AI denial tooling fall behind.</p>
+
+<div class="callout">
+<span class="callout-label">Key Insight</span>
+<p>Ask any AI vendor for the denominator: 30% more recovery from what baseline, in which specialty, over what period, and measured by whom?</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.healthcaredive.com/news/Athenahealth-unveils-over-80-revenue-cycle-AI-features/883626/" target="_blank">Healthcare Dive &mdash; Athenahealth Unveils Over 80 Revenue Cycle AI Features</a><span class="sep">&bull;</span>
+<a href="https://www.techtarget.com/revcyclemanagement/news/366643899/Athenahealth-unveils-over-80-revenue-cycle-AI-features" target="_blank">TechTarget RevCycleIntelligence &mdash; Athenahealth Unveils Over 80 Revenue Cycle AI Features</a><span class="sep">&bull;</span>
+<a href="https://www.athenahealth.com/press-releases/ai-revenue-cycle-management-features" target="_blank">athenahealth &mdash; AI Revenue Cycle Management Features (press release)</a><span class="sep">&bull;</span>
+<a href="https://www.hfma.org/topics/revenue-cycle/article/predict-prevent-perform-the-ai-evolution-of-denials-management/" target="_blank">HFMA &mdash; Predict, Prevent, Perform: The AI Evolution of Denials Management</a>
+</div>
+</section>
+
+<section class="section" id="coding">
+<div class="section-number">Section 04</div>
+<h2>Coding Corner: The 2.5% Efficiency Adjustment, Two New Advance Care Planning Codes, and Same-Day E/M &mdash; What to Verify Before January 1</h2>
+
+<p>No new code-set announcements surfaced in this week&rsquo;s research, so this section fills the gap with the coding-relevant provisions of the CY 2027 final rule, per the error-handling rule for thin weeks. The coding changes with the biggest billing impact come from the fee schedule rather than the code books.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value danger">2.5%</div><div class="stat-label">Work RVU reduction on non-time-based codes under the efficiency adjustment, introduced in the 2026 rule (ACC)</div></div>
+<div class="stat-card"><div class="stat-value">2</div><div class="stat-label">New Advance Care Planning billing codes finalized for 2027 (CMS)</div></div>
+</div>
+
+<ol>
+<li><strong>Efficiency adjustment.</strong> Applies to non-time-based codes and will be based on the MEI productivity adjustment percentage periodically. Review procedure-heavy service lines.</li>
+<li><strong>Advance care planning.</strong> Train clinicians and coders on documentation requirements for the two new codes before billing them.</li>
+<li><strong>Same-day E/M with a procedure.</strong> HFMA advises identifying services likely to trigger the same-day E/M reduction; count your modifier 25 claims by payer.</li>
+<li><strong>Rejection monitoring.</strong> A cluster of invalid-code or non-specific diagnosis rejections in the first January billing cycle usually means a code table was not loaded.</li>
+</ol>
+
+<div class="callout action">
+<span class="callout-label">Action Required</span>
+<p>Pull all claims with modifier 25 from the last 90 days, group by CPT and payer, and estimate the revenue effect before your January budget review.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.acc.org/Latest-in-Cardiology/Articles/2026/11/05/14/15/CMS-Releases-Final-2027-Medicare-Physician-Fee-Schedule-and-Hospital-OPPS-Rules" target="_blank">ACC &mdash; CMS Releases Final 2027 PFS and OPPS Rules</a><span class="sep">&bull;</span>
+<a href="https://www.hfma.org/wp-content/uploads/2026/08/510153-HFMA-CY_2027_PFS_Executive_Impact_Brief.pdf" target="_blank">HFMA &mdash; CY 2027 PFS Executive Impact Brief</a><span class="sep">&bull;</span>
+<a href="https://www.cms.gov/newsroom/press-releases/cms-finalizes-cy-2027-physician-fee-schedule-shift-sick-care-healthcare-curb-waste" target="_blank">CMS &mdash; CY 2027 PFS Final Rule Press Release</a>
+</div>
+</section>
+
+<section class="section" id="revenue-velocity">
+<div class="section-number">Section 05</div>
+<h2>Lake Regional&rsquo;s Cash Turnaround: Daily Cash From $750,000 to Over $1.2 Million by Consolidating Vendors and Moving Patient Payments Online</h2>
+
+<p>A Becker&rsquo;s case study (labeled sponsored; RevSpring is the vendor) reports Lake Regional Health System moved from a $5 million operating loss in fiscal 2025 to a $9 million operating gain in fiscal 2026. Daily cash rose from roughly $750,000 &mdash; against about $900,000 in daily operating costs &mdash; to over $1.2 million. The playbook is replicable at practice scale even if the exact numbers are not.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value success">$1.2M+</div><div class="stat-label">Daily cash after the rebuild, up from about $750,000</div></div>
+<div class="stat-card"><div class="stat-value danger">62%</div><div class="stat-label">Share of receivables that sat in payment plans patients could not engage with</div></div>
+<div class="stat-card"><div class="stat-value success">34%</div><div class="stat-label">Patients now paying digitally</div></div>
+<div class="stat-card"><div class="stat-value success">$1.5M</div><div class="stat-label">Approximate annual vendor savings from consolidating five or six payment processors</div></div>
+</div>
+
+<h3>Where You Should Be &mdash; Cash Velocity Checks</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Check</th><th>Where You Should Be</th><th>Why It Matters</th></tr></thead>
+<tbody>
+<tr><td>Payment channels</td><td><span class="kpi-target">One patient portal and one processor</span></td><td>Lake Regional ran five or six processors before consolidating</td></tr>
+<tr><td>Eligibility and front-end work</td><td><span class="kpi-target">Work queues with a rules engine, staff on exceptions only</span></td><td>Prevents denials before the claim exists</td></tr>
+<tr><td>Patient payment plans</td><td><span class="kpi-warning">Plans patients can pay digitally</span></td><td>62% of receivables sat in plans patients could not engage with</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Context: Becker&rsquo;s monthly recap estimated $132.2 billion in net revenue was lost to bad debt and final insurance denials in 2025.</p>
+
+<div class="callout">
+<span class="callout-label">Key Insight</span>
+<p>The turnaround started with leadership meeting every revenue cycle employee one-on-one in the first 90 days, before any technology project.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.beckershospitalreview.com/finance/revenue-cycle-management/how-a-rural-health-system-rebuilt-its-revenue-cycle-after-a-14m-operating-loss-4-takeaways/" target="_blank">Becker&rsquo;s &mdash; How a Rural Health System Rebuilt Its Revenue Cycle After a $14M Operating Loss (sponsored)</a><span class="sep">&bull;</span>
+<a href="https://revspringinc.com/resources/blog/clarity-consolidation-and-cash-how-lake-regional-built-a-revenue-cycle-turnaround-playbook/" target="_blank">RevSpring &mdash; Clarity, Consolidation and Cash: Lake Regional Playbook</a><span class="sep">&bull;</span>
+<a href="https://medicaidmonitor.org/articles/fea9bc6e-b652-4e66-83b9-3a320ba3a740" target="_blank">Medicaid Monitor &mdash; Becker&rsquo;s Recaps November Hospital Revenue Cycle Developments</a>
+</div>
+</section>
+
+<section class="section" id="tech-spotlight">
+<div class="section-number">Section 06</div>
+<h2>Technology Spotlight: Outsourcing Goes End-to-End as Guidehouse Takes Physician RCM and Ascension Extends R1 Through Fiscal 2037</h2>
+
+<p>Becker&rsquo;s reports Guidehouse will handle end-to-end physician revenue cycle functions for a health system, covering medical coding, revenue integrity, billing, cash posting, collections, denials management and account follow-up. A separate item notes St. John&rsquo;s Health plans to outsource mid-revenue cycle roles to Sage Clinical RCM, and Ascension extended its revenue cycle partnership with R1 through fiscal year 2037.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value">FY 2037</div><div class="stat-label">Ascension&ndash;R1 revenue cycle partnership extended through (Becker&rsquo;s)</div></div>
+<div class="stat-card"><div class="stat-value success">80+</div><div class="stat-label">AI RCM features on athenaOne (athenahealth)</div></div>
+</div>
+
+<p>For independent practices the signal is not to copy health-system outsourcing, but to treat the stack as modular: eligibility and PA automation up front, coding assist mid-cycle, denial analytics at the back, with FHIR-ready interfaces to your EHR and practice management system.</p>
+
+<div class="callout">
+<span class="callout-label">Key Insight</span>
+<p>Ask every vendor for its January 1 FHIR PA API readiness plan in writing, and for references from practices your size.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.beckershospitalreview.com/finance/revenue-cycle-management/7-health-systems-outsourcing-rcm-functions-2/" target="_blank">Becker&rsquo;s &mdash; 7 Health Systems Outsourcing RCM Functions</a><span class="sep">&bull;</span>
+<a href="https://www.beckershospitalreview.com/finance/revenue-cycle-management/" target="_blank">Becker&rsquo;s &mdash; Revenue Cycle Management Archive</a><span class="sep">&bull;</span>
+<a href="https://www.techtarget.com/revcyclemanagement/feature/Athenahealth-revamps-revenue-cycle-management-in-the-era-of-AI" target="_blank">TechTarget &mdash; Athenahealth Revamps Revenue Cycle Management in the Era of AI</a>
+</div>
+</section>
+
+<section class="section" id="compliance">
+<div class="section-number">Section 07</div>
+<h2>Compliance Corner: FTC Says CMS Price Transparency Compliance Is Not a Safe Harbor &mdash; 24 Health Systems Warned, 519 Hospitals Cited, One Fined in 2026</h2>
+
+<p>On October 5, 2026, the FTC sent warning letters to 24 of the country&rsquo;s largest health systems saying incomplete, inaccurate or untimely price disclosures &mdash; including quotes that leave out physician or facility fees &mdash; may violate Section 5 of the FTC Act even when the organization follows CMS rules. McGuireWoods summarized the position as CMS compliance is not a safe harbor. Becker&rsquo;s counts CMS warning letters to 519 hospitals since April with just one fine in 2026.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value danger">24</div><div class="stat-label">Large health systems warned by the FTC on Oct. 5, 2026</div></div>
+<div class="stat-card"><div class="stat-value danger">519</div><div class="stat-label">Hospitals sent CMS warning letters since April (Becker&rsquo;s)</div></div>
+<div class="stat-card"><div class="stat-value">1</div><div class="stat-label">Hospital fined by CMS in 2026</div></div>
+<div class="stat-card"><div class="stat-value">Jan. 1</div><div class="stat-label">FHIR API requirements under CMS-0057-F take effect</div></div>
+</div>
+
+<p>Practices are not the target today, but patient estimates that omit professional fees are the exact pattern the FTC flagged. Hospital-affiliated practices should confirm how their facility&rsquo;s estimates present physician charges.</p>
+
+<div class="callout warning">
+<span class="callout-label">Warning</span>
+<p>Audit your good-faith estimates and patient quotes. If your estimate leaves out a professional or facility component, fix the template now.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.mcguirewoods.com/client-resources/alerts/2026/10/ftc-to-healthcare-providers-cms-price-transparency-compliance-is-not-safe-harbor/" target="_blank">McGuireWoods &mdash; FTC: CMS Price Transparency Compliance Is Not a Safe Harbor</a><span class="sep">&bull;</span>
+<a href="https://www.beckershospitalreview.com/finance/hospitals-received-price-transparency-warnings-but-few-penalties-in-2026/" target="_blank">Becker&rsquo;s &mdash; 500+ Hospitals Warned, 1 Fined</a><span class="sep">&bull;</span>
+<a href="https://www.jonesday.com/de/insights/2026/10/ftc-issues-letters-to-hospitals-against-deceptive-pricing" target="_blank">Jones Day &mdash; FTC Issues Letters to Hospitals Against Deceptive Pricing</a><span class="sep">&bull;</span>
+<a href="https://www.hfma.org/price-transparency/healthcare-price-transparency-enforcement/" target="_blank">HFMA &mdash; Healthcare Price Transparency Enforcement</a>
+</div>
+</section>
+
+<section class="section" id="independent-practice">
+<div class="section-number">Section 08</div>
+<h2>Independent Practice Watch: 94% Have Been Approached to Sell &mdash; and Only 24% Can See Where Revenue Leaks</h2>
+
+<p>Veradigm&rsquo;s State of the Independent Practice 2026, a March survey of 360 practice leaders, finds 54% report rising financial pressure and 48% report rising denial volumes. Among practices with more than 40 clinicians, 82% report increased pressure. 94% have been approached about acquisition or consolidation in the past two years, and more than a third were approached four or more times.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-value danger">24%</div><div class="stat-label">Have high or complete visibility into where they lose revenue</div></div>
+<div class="stat-card"><div class="stat-value danger">54%</div><div class="stat-label">Report increased financial pressure</div></div>
+<div class="stat-card"><div class="stat-value danger">94%</div><div class="stat-label">Approached about acquisition in two years</div></div>
+<div class="stat-card"><div class="stat-value">79% / 64%</div><div class="stat-label">Say technology is essential to independence / are confident in their current tools</div></div>
+</div>
+
+<h3>Where You Should Be &mdash; Independent Practice Scorecard</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>KPI</th><th>Where You Should Be</th><th>Reference</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td><strong>Days in A/R</strong></td><td><span class="kpi-target">&lt;40 days (top performers &lt;30)</span></td><td>MGMA-based benchmark</td><td><span class="kpi-warning">Track by payer</span></td></tr>
+<tr><td><strong>Clean claim rate</strong></td><td><span class="kpi-target">&ge;95% first pass (98% best practice)</span></td><td>HFMA; MGMA/Conifer</td><td><span class="kpi-warning">Fix top 3 edits</span></td></tr>
+<tr><td><strong>Initial denial rate</strong></td><td><span class="kpi-target">&lt;5% best practice; 5&ndash;10% average</span></td><td>MGMA/Conifer white paper</td><td><span class="kpi-warning">Segment by payer</span></td></tr>
+<tr><td><strong>Revenue visibility</strong></td><td><span class="kpi-target">Monthly dashboard by payer and denial reason</span></td><td>Only 24% have it (Veradigm)</td><td><span class="kpi-warning">Build first</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Caveat: benchmark definitions vary and several 2026 figures are vendor-sourced; use MGMA DataDive for specialty-specific targets. Sequence matters: visibility first, then front-end fixes, then back-end appeals.</p>
+
+<div class="callout action">
+<span class="callout-label">Action Required</span>
+<p>Before the fee schedule cut lands, build a one-page monthly report: denial rate by payer, A/R days by payer, unbilled encounters, and write-offs by denial reason.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://learn.veradigm.com/state-of-independent-medical-practice-2026" target="_blank">Veradigm &mdash; State of Independent Medical Practice 2026</a><span class="sep">&bull;</span>
+<a href="https://www.beckersasc.com/asc-transactions-and-valuation-issues/the-financial-blind-spots-putting-independent-practices-at-risk/" target="_blank">Becker&rsquo;s ASC &mdash; The Financial Blind Spots Putting Independent Practices at Risk</a><span class="sep">&bull;</span>
+<a href="https://ama-assn.org/practice-management/private-practices/guard-physician-practice-autonomy-boost-your-rcm-efforts" target="_blank">AMA &mdash; To Guard Physician Practice Autonomy, Boost Your RCM Efforts</a><span class="sep">&bull;</span>
+<a href="https://www.mgma.com/getkaiasset/64027d0a-cff9-43c6-8b43-17d6588d2413/PRCM-KPIWhitePaper-Final-19April23.pdf" target="_blank">MGMA/Conifer &mdash; Physician Revenue Cycle KPI White Paper (2023)</a>
+</div>
+</section>
+
+<section class="section" id="specialty">
+<div class="section-number">Section 09</div>
+<h2>Specialty RCM Spotlight: Cardiology and Orthopedics Face Mandatory ASM Risk January 1 &mdash; Primary Care, Oncology and Mental Health Notes</h2>
+
+<p>The Ambulatory Specialty Model (ASM), a mandatory two-sided risk model, starts January 1, 2027 for heart failure (cardiology) and low back pain specialists, running five performance years. Adjustments apply to all of a clinician&rsquo;s Part B payments: up to 9% in payment year 2029, rising to 12% by 2033. Scoring is 50% quality and 50% cost.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Specialty</th><th>2027 Update</th><th>Data Point</th><th>Do This Week</th></tr></thead>
+<tbody>
+<tr><td><strong>Primary Care</strong></td><td>Time-based services exempt from the efficiency adjustment; 2027 rule favors longitudinal care, ACO participation, and behavioral health</td><td><span class="kpi-target">Largely shielded from the 2.5% adjustment</span></td><td>Confirm care management codes load</td></tr>
+<tr><td><strong>Cardiology</strong></td><td>Heart failure ASM begins Jan. 1</td><td><span class="kpi-warning">2,215 clinicians in the HF cohort</span></td><td>Check ASM participant list; map HF quality measures</td></tr>
+<tr><td><strong>Orthopedics</strong></td><td>Low back pain ASM includes orthopedic surgery; AAOS urged at least a one-year delay</td><td><span class="kpi-warning">3,319 clinicians in the low back pain cohort</span></td><td>Review spinal episode spend and lumbar MRI ordering</td></tr>
+<tr><td><strong>Oncology</strong></td><td>AMA said the efficiency adjustment plus lower facility rates would leave more than one-third of oncologists facing 10&ndash;20% cuts (tied to the 2026 rule)</td><td><span class="kpi-warning">&gt;33% of oncologists exposed</span></td><td>Model drug and facility mix</td></tr>
+<tr><td><strong>Mental Health</strong></td><td>Final rule adds payment opportunities for behavioral health</td><td><span class="kpi-target">Targeted increases</span></td><td>Review integration codes</td></tr>
+<tr><td><strong>Radiology</strong></td><td>Site-neutral payment for off-campus imaging without contrast (OPPS)</td><td><span class="kpi-warning">Hospital-department technical components</span></td><td>Check affiliate contracts</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout warning">
+<span class="callout-label">Warning</span>
+<p>Oncology figures come from the AMA&rsquo;s analysis of the 2026 rule and may not carry over to 2027; confirm against the final rule tables for your mix.</p>
+</div>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.acc.org/Latest-in-Cardiology/Articles/2026/11/10/15/21/CMS-Finalizes-Ambulatory-Specialty-Model-For-HF-Beginning-January-2027" target="_blank">ACC &mdash; CMS Finalizes Ambulatory Specialty Model for HF Beginning January 2027</a><span class="sep">&bull;</span>
+<a href="https://www.acc.org/latest-in-cardiology/articles/2026/09/15/18/42/cms-releases" target="_blank">ACC &mdash; Final ASM Participant List for 2027</a><span class="sep">&bull;</span>
+<a href="https://www.sheppard.com/insights/blogs/cms-finalizes-mandatory-ambulatory-specialty-model-for-cardiology-and-low-back-pain" target="_blank">Sheppard Mullin &mdash; Mandatory ASM for Cardiology and Low Back Pain</a><span class="sep">&bull;</span>
+<a href="https://www.hfma.org/payment-reimbursement-and-managed-care/2027-medicare-primary-care-payment/" target="_blank">HFMA &mdash; 2027 Medicare Primary Care Payment</a><span class="sep">&bull;</span>
+<a href="https://www.hklaw.com/en/insights/publications/2026/11/cms-issues-sweeping-cy-2027-hospital-opps-asc-final-rule" target="_blank">Holland &amp; Knight &mdash; CY 2027 OPPS/ASC Final Rule</a>
+</div>
+</section>
+
+<section class="section" id="action-items">
+<div class="section-number">Section 10</div>
+<h2>This Week&rsquo;s Action Items &mdash; 10-Step December 25&ndash;31 Checklist</h2>
+
+<ul class="checklist">
+<li>
+<div class="check-box"></div>
+<div><strong>Load 2027 rates and the two new advance care planning codes (complete by December 29)</strong> &mdash; Confirm the conversion factor and new codes in your fee schedule and charge master (Sections 01, 04).</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Model modifier 25 exposure (complete by December 29)</strong> &mdash; Group the last 90 days of same-day E/M-with-procedure claims by CPT and payer (Section 04).</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Confirm payer-by-payer electronic PA readiness (complete by December 30)</strong> &mdash; Document which payers you can reach by API or portal versus fax for January 1 (Section 02).</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Demand denominators from AI vendors (ongoing)</strong> &mdash; Require baseline, specialty, period and measurement owner for any claimed recovery gain (Section 03).</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Consolidate patient payment channels (complete by January 15)</strong> &mdash; Inventory processors and portals; target one patient-facing channel (Section 05).</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Audit patient payment plans (complete by December 31)</strong> &mdash; Find plans patients cannot pay digitally; fix enrollment (Section 05).</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Request FHIR PA readiness letters from vendors (complete by December 30)</strong> &mdash; Ask for written plans and small-practice references (Section 06).</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Audit patient estimate templates (complete by December 31)</strong> &mdash; Make sure professional and facility fees are included (Section 07).</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Build the four-metric monthly report (complete by December 31)</strong> &mdash; Denial rate, A/R days, unbilled encounters and write-offs by reason (Section 08).</div>
+</li>
+<li>
+<div class="check-box"></div>
+<div><strong>Cardiology and orthopedics: check ASM participation (complete by December 31)</strong> &mdash; Review the CMS participant list and map quality and cost measures (Section 09).</div>
+</li>
+</ul>
+
+<div class="sources">
+<div class="sources-label">Sources</div>
+<a href="https://www.cms.gov/newsroom/press-releases/cms-finalizes-cy-2027-physician-fee-schedule-shift-sick-care-healthcare-curb-waste" target="_blank">CMS &mdash; CY 2027 PFS Final Rule</a><span class="sep">&bull;</span>
+<a href="https://www.cms.gov/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f" target="_blank">CMS &mdash; CMS-0057-F</a><span class="sep">&bull;</span>
+<a href="https://www.acc.org/latest-in-cardiology/articles/2026/09/15/18/42/cms-releases" target="_blank">ACC &mdash; ASM Participant List</a><span class="sep">&bull;</span>
+<a href="https://learn.veradigm.com/state-of-independent-medical-practice-2026" target="_blank">Veradigm &mdash; State of Independent Practice 2026</a>
+</div>
+</section>
+
+<div class="big-stat">
+<div class="stat-number">$132.2B</div>
+<div class="stat-desc">Estimated net revenue lost to bad debt and final insurance denials in 2025, per Becker&rsquo;s monthly recap &mdash; arriving as a 2.31% fee schedule cut, the January 1 prior authorization API deadline, and mandatory ASM risk all hit in the same week. Practices that can see where revenue leaks, and automate the front end, keep more of what they earn.</div>
+</div>
+<p style="text-align:center;font-size:0.78rem;color:var(--color-text-muted);margin-top:8px;">Sources: Becker&rsquo;s &bull; CMS &bull; Veradigm &bull; athenahealth</p>
+
+<footer class="footer">
+<div class="footer-divider"></div>
+<p><strong>RCM Pulse Weekly</strong> &mdash; Revenue Cycle Management Intelligence for Medical Practices</p>
+<p>Volume 12, Issue 4 &bull; December 25, 2026</p>
+<p>Next issue: January 1, 2027</p>
+<p style="margin-top:16px;font-size:0.76rem;">This newsletter aggregates publicly available information from government sources, professional associations, and industry publications. It does not constitute legal, compliance, or billing advice. Verify all regulatory and coding information against official CMS publications before implementation.</p>
+</footer>
+
+</div>
+<script>
+(function() {
+var bg = document.getElementById('bubbles-bg');
+if (!bg) return;
+var cv = document.createElement('canvas');
+cv.setAttribute('aria-hidden','true');
+cv.style.cssText = 'position:fixed;top:0;left:0;pointer-events:none;z-index:0;';
+bg.parentNode.replaceChild(cv, bg);
+var ctx = cv.getContext('2d');
+function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+var HUES = [0,20,45,80,160,200,250,280,320,345];
+function randHue() {
+return HUES[Math.floor(Math.random()*HUES.length)] + (Math.random()*24-12);
+}
+function makeBubble(fromBottom) {
+var r = 10 + Math.random() * 46;
+var x = r + Math.random() * (cv.width - 2*r);
+var y = fromBottom ? cv.height + r + Math.random()*180 : Math.random()*cv.height;
+return {
+x:x, y:y, r:r,
+hue: randHue(),
+sat: 78 + Math.random()*20,
+lit: 52 + Math.random()*20,
+op: 0.32 + Math.random()*0.26,
+vx: (Math.random()-0.5)*0.8,
+vy: -(0.38 + Math.random()*0.55)
+};
+}
+var bubbles = [];
+for (var i=0;i<28;i++) bubbles.push(makeBubble(false));
+var splats = [];
+var MAX_SPLATS = 220;
+function burst(cx, cy, hueA, hueB) {
+if (splats.length > MAX_SPLATS) return;
+var n = 7 + Math.floor(Math.random()*5);
+for (var k=0;k<n;k++) {
+var angle = Math.random()*Math.PI*2;
+var spd = 1.8 + Math.random()*3.8;
+var hueOptions = [hueA, hueB, (hueA+hueB)/2, hueA+60, hueB-60, hueA-45, hueB+45];
+var hue = hueOptions[Math.floor(Math.random()*hueOptions.length)];
+splats.push({
+x:cx, y:cy,
+r: 3 + Math.random()*9,
+hue: hue,
+sat: 85 + Math.random()*15,
+lit: 55 + Math.random()*25,
+vx: Math.cos(angle)*spd,
+vy: Math.sin(angle)*spd,
+op: 0.85,
+life: 1.0,
+decay: 0.016 + Math.random()*0.024
+});
+}
+}
+var last = 0;
+function tick(now) {
+var dt = Math.min((now - last)/16, 3);
+last = now;
+ctx.clearRect(0,0,cv.width,cv.height);
+for (var i=0;i<bubbles.length;i++) {
+var b = bubbles[i];
+b.x += b.vx*dt;
+b.y += b.vy*dt;
+if (b.x < -b.r) b.x = cv.width + b.r;
+if (b.x > cv.width+b.r) b.x = -b.r;
+if (b.y < -b.r) {
+var nb = makeBubble(true);
+bubbles[i] = nb;
+continue;
+}
+}
+for (var i=0;i<bubbles.length;i++) {
+for (var j=i+1;j<bubbles.length;j++) {
+var a=bubbles[i], b=bubbles[j];
+var dx=b.x-a.x, dy=b.y-a.y;
+var dist=Math.sqrt(dx*dx+dy*dy);
+var minD=a.r+b.r;
+if (dist < minD && dist > 0.01) {
+burst((a.x+b.x)/2, (a.y+b.y)/2, a.hue, b.hue);
+var nx=dx/dist, ny=dy/dist;
+var dv = (a.vx-b.vx)*nx + (a.vy-b.vy)*ny;
+if (dv > 0) {
+a.vx -= dv*nx; a.vy -= dv*ny;
+b.vx += dv*nx; b.vy += dv*ny;
+}
+var sep=(minD-dist)/2+0.5;
+a.x -= nx*sep; a.y -= ny*sep;
+b.x += nx*sep; b.y += ny*sep;
+a.hue = randHue();
+b.hue = randHue();
+}
+}
+}
+for (var i=0;i<bubbles.length;i++) {
+var b=bubbles[i];
+ctx.beginPath();
+ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+ctx.fillStyle = 'hsla('+b.hue+','+b.sat+'%,'+b.lit+'%,'+b.op+')';
+ctx.fill();
+var g=ctx.createRadialGradient(b.x-b.r*0.32,b.y-b.r*0.32,b.r*0.04,b.x,b.y,b.r);
+g.addColorStop(0,'rgba(255,255,255,0.30)');
+g.addColorStop(1,'rgba(255,255,255,0)');
+ctx.beginPath();
+ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+ctx.fillStyle=g;
+ctx.fill();
+}
+for (var i=splats.length-1;i>=0;i--) {
+var s=splats[i];
+s.x += s.vx*dt;
+s.y += s.vy*dt;
+s.vy += 0.05*dt;
+s.vx *= 0.97;
+s.life -= s.decay*dt;
+if (s.life<=0) { splats.splice(i,1); continue; }
+ctx.beginPath();
+ctx.arc(s.x,s.y,Math.max(0.5,s.r*s.life),0,Math.PI*2);
+ctx.fillStyle='hsla('+s.hue+','+s.sat+'%,'+s.lit+'%,'+(s.life*s.op)+')';
+ctx.fill();
+}
+requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
